@@ -88,7 +88,7 @@
 - **Obsidian**: 업무 노트를 한 폴더에 모아 태그·링크·그래프로 통합 관리하려는 분께 추천합니다.
 - **[MangoMD](https://github.com/myflair77/MangoMD)** *(Windows x64 설치형)*: Obsidian을 쓰지 않는 Windows 사용자를 위한 로컬 Markdown 뷰어·편집기입니다.
   - **특징**: 별도 로그인이나 볼트 설정 없이 `.md` 파일을 바로 열고 편집할 수 있으며, Windows 탐색기 우클릭(`MangoMD로 열기` / `MangoMD로 PDF 변환`), PDF/DOCX/ODT/PNG 내보내기, 자동 업데이트를 지원합니다.
-  - **다운로드 주소**: https://github.com/myflair77/MangoMD/releases/latest 에서 `MangoMD-Setup-<버전>-x64.exe` 설치 파일을 내려받아 실행하세요.
+  - **다운로드 주소**: https://mangomd.vercel.app 에서 설치 파일을 내려받아 실행하세요.
   - **다운로드·설치 시 주의 창 안내**: 코드 서명이 없는 신생 프로그램이라 브라우저나 Windows에서 보안 안내가 뜰 수 있습니다.
     - 브라우저 다운로드 시 경고가 뜨면 **`유지`**(또는 **`계속`**)를 눌러 내려받으세요.
     - 설치 파일 실행 시 "Windows의 PC 보호" 창이 뜨면 **`추가 정보`** → **`실행`**을 눌러 설치를 진행하시면 됩니다.
@@ -285,7 +285,7 @@ tags: [예산, 집행현황, 정기보고]
 - **Q1. 4개 스킬을 꼭 다 설치해야 하나요? 하나만 써도 되나요?**
   - 하나만 설치해도 독립적으로 정상 동작합니다. 다만 4개는 `0. /폴더정리 → 1. /작업분석 → 2. /작업처리 → 3. /작업정리`로 유기적으로 연결되어 있어, 함께 설치하면 하나의 `profile.yaml`과 업무 노트를 공유하며 시너지가 극대화됩니다.
 - **Q2. Obsidian을 쓰지 않는데 업무 노트(`.md`)를 어떻게 보나요?**
-  - 업무 노트와 `folder-plan-draft.md`는 표준 Markdown(`.md`) 파일이므로 어떤 에디터에서도 열립니다. Windows 사용자라면 별도 로그인이나 볼트 설정 없이 바로 설치해 `.md`를 읽고 편집·PDF 변환까지 할 수 있는 **[MangoMD](https://github.com/myflair77/MangoMD)**를 추천합니다. ([최신 릴리스 다운로드](https://github.com/myflair77/MangoMD/releases/latest)에서 `MangoMD-Setup-<버전>-x64.exe` 실행)
+  - 업무 노트와 `folder-plan-draft.md`는 표준 Markdown(`.md`) 파일이므로 어떤 에디터에서도 열립니다. Windows 사용자라면 별도 로그인이나 볼트 설정 없이 바로 설치해 `.md`를 읽고 편집·PDF 변환까지 할 수 있는 **[MangoMD](https://github.com/myflair77/MangoMD)**를 추천합니다. (다운로드: https://mangomd.vercel.app — 경고 창이 뜨면 브라우저에서 `유지`/`계속`, 설치 시 `추가 정보` → `실행`)
 - **Q3. 업무 노트를 한 폴더에 모으기(`central`) vs 각 작업 폴더에 넣기(`per-task`), 뭐가 더 좋나요?**
   - **한 폴더에 모으기(`central`, 권장)**: Obsidian이나 MangoMD로 전체 진행 현황·마감·태그를 한눈에 모아보고 검색하기 좋습니다.
   - **각 작업 폴더에 넣기(`per-task`)**: 작업 파일과 노트가 항상 같이 붙어 다녀 폴더째 이동·공유할 때 편합니다.
