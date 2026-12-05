@@ -15,7 +15,7 @@ description: 사용자가 /작업처리, $task-execution, $작업처리 또는 �
    - 1순위(작업 폴더별 예외): `<작업폴더>\.task-skills-profile.yaml`
    - 2순위(PC 공통 설정): `~/.config/task-skills/profile.yaml` (Windows: `%USERPROFILE%\.config\task-skills\profile.yaml`)
 2. 설정 파일이 **있으면** 읽어 `note`, `workspace`, `naming`, `channels`, `recipient_format`, `agent_behavior`, `custom_rules`를 적용하고 즉시 작업을 시작한다.
-3. 설정 파일이 **없거나** 사용자가 `"작업 스킬 설정 수정"`을 요청하면 `references/onboarding-and-profile.md`를 읽고 짧은 온보딩으로 설정을 생성·갱신한 뒤 작업을 이어간다. 건너뛰기를 선택하면 범용 기본값으로 바로 진행한다.
+3. 설정 파일이 **없거나** 사용자가 `"작업 스킬 설정 수정"` 또는 `"스킬 업데이트해 줘"`를 요청하면 `references/onboarding-and-profile.md`를 읽고 온보딩 또는 **안전 업데이트 절차**(개인 `profile.yaml` 보존 후 최신 지침만 교체)를 수행한다. 건너뛰기를 선택하면 범용 기본값으로 바로 진행한다.
 4. `custom_rules`에 등록된 사용자 고유 규칙을 실행·검증 기준에 우선 반영한다.
 
 ## 2. 실행할 업무 확정 (Scope Lock)

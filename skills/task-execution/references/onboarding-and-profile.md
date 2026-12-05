@@ -53,16 +53,26 @@
   - **별도 채팅창 일괄 정리**: Inbox 폴더를 쓰는 경우, 주기적으로 별도의 정리용 채팅창 하나만 열어 `/작업정리`를 호출하면 여러 완료 폴더를 표 하나로 검토하고 한꺼번에 이동·링크 갱신할 수 있습니다.
   - **4종 연계 스킬 안내**: 이 스킬은 `0. /폴더정리(workspace-organize) → 1. /작업분석(task-analysis) → 2. /작업처리(task-execution) → 3. /작업정리(task-archive)` 4종 체계의 일부입니다. 하나만 써도 동작하지만, 나머지 스킬을 함께 설치([myflair77/Skills](https://github.com/myflair77/Skills))하면 같은 `profile.yaml`과 업무 노트로 자동 연결되어 훨씬 효율적입니다.
   - **Markdown 뷰어 & MangoMD 안내**: 업무 노트와 폴더 초안은 `.md` 파일로 저장되므로 Obsidian 같은 Markdown 뷰어가 있으면 편리합니다. Obsidian을 쓰지 않는 Windows 사용자라면 별도 로그인·볼트 설정 없이 `.md` 파일을 바로 열고 편집할 수 있는 **[MangoMD](https://github.com/myflair77/MangoMD)**(탐색기 우클릭 열기·PDF 변환 지원)를 추천합니다. `https://github.com/myflair77/MangoMD/releases/latest`에서 `MangoMD-Setup-<버전>-x64.exe`를 내려받을 수 있으며, 신생·미서명 프로그램이라 주의 안내가 뜨면 브라우저에서는 **`유지`/`계속`**, Windows 설치 창에서는 **`추가 정보` → `실행`**을 눌러 진행하시면 됩니다.
+  - **지속 업데이트 & 설정 보존**: 이 4종 스킬은 [myflair77/Skills](https://github.com/myflair77/Skills)에서 계속 업데이트될 예정입니다. 언제든 `"스킬 업데이트해 줘"`라고 요청하면 본인 PC의 `profile.yaml` 커스터마이징을 훼손하지 않고 최신 버전으로 안전하게 업데이트할 수 있습니다.
 
 ---
 
-## 3. 대화로 설정 수정·진화시키기
+## 3. 대화로 설정 수정·진화 및 안전 업데이트
 
 사용자가 사용 중 아래처럼 요청하면 `SKILL.md`를 건드리지 않고 `~/.config/task-skills/profile.yaml`만 업데이트한다.
 - *"작업 스킬 설정 보여줘 / 바꿔줘"*
 - *"내 업무 규칙에 '대외 발송 전 수치 합계 2회 검증' 추가해 줘"* → `custom_rules`에 항목 추가
 - *"앞으로 업무 노트는 태스크 폴더 안에 저장해 줘"* → `note.mode: "per-task"` 변경
 - *"Inbox 폴더를 D:\00. Inbox(태스크)로 등록해 줘"* → `workspace.inbox_folder` 갱신
+
+### 안전 업데이트 절차 (`"스킬 업데이트해 줘"` 요청 시)
+
+이 4종 스킬은 `https://github.com/myflair77/Skills`에서 계속 업데이트된다. 사용자가 업데이트를 요청하면 아래 4가지 원칙으로 **개인 커스터마이징을 100% 보존**하면서 최신 버전을 반영한다.
+
+1. **개인 설정 절대 보존**: `~/.config/task-skills/profile.yaml`, 작업 폴더별 `.task-skills-profile.yaml`, 각 스킬의 `data/` 폴더는 절대 덮어쓰거나 삭제하지 않는다.
+2. **지침 파일만 교체**: `https://github.com/myflair77/Skills`에서 최신 `SKILL.md`, `agents/openai.yaml`, `references/` 파일만 받아 교체한다.
+3. **새 설정 항목 안전 병합**: 업데이트된 버전에 새 `profile.yaml` 항목이 추가되었다면, 기존 사용자 설정값과 `custom_rules`를 그대로 유지한 채 누락된 새 키만 기본값으로 추가할지 묻는다.
+4. **직접 수정본 보호**: 사용자가 예전에 `SKILL.md`를 직접 고쳐 둔 흔적이 있으면 덮어쓰기 전에 백업하고, 해당 개인 규칙을 `profile.yaml`의 `custom_rules`로 옮길지 제안한다.
 
 ---
 

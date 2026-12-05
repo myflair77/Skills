@@ -11,7 +11,7 @@ description: 사용자가 /작업정리, $task-archive, $작업정리 또는 Inb
 ## 1. 시작 전 설정 확인 (User Profile)
 
 1. `~/.config/task-skills/profile.yaml` (Windows: `%USERPROFILE%\.config\task-skills\profile.yaml`)을 읽어 `workspace.inbox_folder`, `workspace.archive_roots`, `note`, `custom_rules`를 확인한다.
-2. 설정 파일이 없거나 `"작업 스킬 설정 수정"`을 요청받으면 `references/onboarding-and-profile.md`를 읽고 온보딩을 진행한다.
+2. 설정 파일이 없거나 `"작업 스킬 설정 수정"` 또는 `"스킬 업데이트해 줘"`를 요청받으면 `references/onboarding-and-profile.md`를 읽고 온보딩 또는 **안전 업데이트 절차**(개인 `profile.yaml` 보존 후 최신 지침만 교체)를 진행한다.
 3. `workspace.inbox_folder`나 `workspace.archive_roots`가 비어 있고 사용자가 이번 요청에서도 경로를 주지 않았으면, 정리할 대상 폴더(또는 Inbox 폴더)와 보관할 상위 폴더 경로를 먼저 묻고 원하면 `profile.yaml`에 저장한다.
 
 ## 2. 정리 대상 스캔 (단건 또는 일괄)
