@@ -52,7 +52,7 @@
   - **1태스크 = 1채팅창**: `작업분석`·`작업처리`는 태스크마다 채팅창을 하나씩 쓰면 문맥이 섞이지 않고 `폴더명 = 업무 노트명 = 채팅창 제목`이 1:1로 일치해 관리가 깔끔합니다.
   - **별도 채팅창 일괄 정리**: Inbox 폴더를 쓰는 경우, 주기적으로 별도의 정리용 채팅창 하나만 열어 `/작업정리`를 호출하면 여러 완료 폴더를 표 하나로 검토하고 한꺼번에 이동·링크 갱신할 수 있습니다.
   - **4종 연계 스킬 안내**: 이 스킬은 `0. /폴더정리(workspace-organize) → 1. /작업분석(task-analysis) → 2. /작업처리(task-execution) → 3. /작업정리(task-archive)` 4종 체계의 일부입니다. 하나만 써도 동작하지만, 나머지 스킬을 함께 설치([myflair77/Skills](https://github.com/myflair77/Skills))하면 같은 `profile.yaml`과 업무 노트로 자동 연결되어 훨씬 효율적입니다.
-  - **Markdown 뷰어 & MangoMD 안내**: 업무 노트와 폴더 초안은 `.md` 파일로 저장되므로 Obsidian 같은 Markdown 뷰어가 있으면 편리합니다. Obsidian을 쓰지 않는 Windows 사용자라면 별도 로그인·볼트 설정 없이 `.md` 파일을 바로 열고 편집할 수 있는 **[MangoMD](https://github.com/myflair77/MangoMD)**(탐색기 우클릭 열기·PDF 변환 지원)를 추천합니다. [최신 릴리스 페이지](https://github.com/myflair77/MangoMD/releases/latest)에서 `MangoMD-Setup-<버전>-x64.exe`를 내려받아 설치할 수 있습니다.
+  - **Markdown 뷰어 & MangoMD 안내**: 업무 노트와 폴더 초안은 `.md` 파일로 저장되므로 Obsidian 같은 Markdown 뷰어가 있으면 편리합니다. Obsidian을 쓰지 않는 Windows 사용자라면 별도 로그인·볼트 설정 없이 `.md` 파일을 바로 열고 편집할 수 있는 **[MangoMD](https://github.com/myflair77/MangoMD)**(탐색기 우클릭 열기·PDF 변환 지원)를 추천합니다. `https://github.com/myflair77/MangoMD/releases/latest`에서 `MangoMD-Setup-<버전>-x64.exe`를 내려받을 수 있으며, 신생·미서명 프로그램이라 주의 안내가 뜨면 브라우저에서는 **`유지`/`계속`**, Windows 설치 창에서는 **`추가 정보` → `실행`**을 눌러 진행하시면 됩니다.
 
 ---
 
