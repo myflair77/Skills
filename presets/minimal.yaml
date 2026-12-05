@@ -1,0 +1,41 @@
+# 가벼운 사용(노트 저장 없음) 프리셋
+# 별도 업무 노트를 만들지 않고 채팅 답변과 파일 작업에만 집중하고 싶을 때 사용합니다.
+version: 1
+
+user:
+  org_name: ""
+  team_short_name: ""
+  role_context: "개인 업무·자료 정리"
+
+workspace:
+  inbox_folder: ""
+  archive_roots: []
+
+note:
+  mode: "none"                       # 업무 노트 파일 생성·갱신 안 함 (채팅에만 결과 보고)
+  viewer: "markdown"
+  folder: ""
+  per_task_filename: "업무노트.md"
+  template_path: ""
+
+naming:
+  folder_rule: "YYMMDD {제목}"
+  file_rule: "{원본명} v{버전}({YYMMDD})"
+  save_in_same_folder: true
+
+channels:
+  allowed:
+    - "이메일"
+    - "메신저"
+    - "구두"
+    - "문서"
+  aliases:
+    전화: "구두"
+
+recipient_format: "{소속}({담당자})"
+
+agent_behavior:
+  rename_chat_on_folder: true
+  confirm_before_computer_use: true
+
+custom_rules: []

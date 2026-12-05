@@ -1,39 +1,92 @@
 # Skills
 
-Codex 등 AI 에이전트에서 사용하는 개인 스킬 모음 저장소입니다.  
-모든 스킬은 `skills/<스킬명>` 구조로 관리하며, 앞으로 새로운 스킬도 이 저장소에 계속 추가합니다.
+Codex, Antigravity, Claude Code 등 AI 에이전트에서 사용하는 개인·팀 업무용 스킬 모음 저장소입니다.  
+모든 스킬은 `skills/<스킬명>` 구조로 관리하며, 각 사용자가 자신의 PC와 업무 방식에 맞게 커스터마이징해 사용할 수 있습니다.
 
 ## 스킬 목록
 
 | 스킬 | 호출명 | 용도 |
 |---|---|---|
 | [pdftomd](skills/pdftomd) | `$pdftomd` | 원문 구조와 의미를 보존해 PDF를 주제별 Markdown·Obsidian 노트로 변환·검수 |
-| [task-analysis](skills/task-analysis) | `$task-analysis` / `/작업분석` | 업무 폴더·자료를 분석해 근거 있는 우선순위별 할 일 정리 및 업무일지 작성 |
-| [task-execution](skills/task-execution) | `$task-execution` / `/작업처리` | 확정한 업무를 실행·검증하고 같은 업무일지 갱신 |
+| [task-analysis](skills/task-analysis) | `$task-analysis` / `/작업분석` | 업무 폴더·자료를 분석해 근거 있는 우선순위별 할 일·실행 명세 정리 및 업무 노트 작성 |
+| [task-execution](skills/task-execution) | `$task-execution` / `/작업처리` | 참고 파일 보호·원본 서식 보존 원칙으로 확정된 업무를 실행·검증하고 업무 노트 갱신 |
+| [task-archive](skills/task-archive) | `$task-archive` / `/작업정리` | Inbox의 완료된 태스크 폴더를 적절한 아카이브 위치로 추천·이동하고 업무 노트의 모든 경로 링크 일괄 갱신 |
+
+---
 
 ## 설치
 
-### 전체 스킬 한 번에 설치
+### 1) Codex (`$skill-installer`)
 
-새 PC의 Codex에 아래 문장을 입력하세요.
-
-```text
-$skill-installer https://github.com/myflair77/Skills 저장소에서 skills/pdftomd, skills/task-analysis, skills/task-execution 세 경로의 스킬을 모두 설치해 줘.
-```
-
-### 특정 스킬만 개별 설치
-
-원하는 스킬 경로만 지정해 설치할 수도 있습니다. (예: `pdftomd`)
+전체 스킬을 한 번에 설치하려면 Codex에 아래 문장을 입력하세요.
 
 ```text
-$skill-installer https://github.com/myflair77/Skills/tree/main/skills/pdftomd 에 있는 스킬을 설치해 줘.
+$skill-installer https://github.com/myflair77/Skills 저장소에서 skills/pdftomd, skills/task-analysis, skills/task-execution, skills/task-archive 경로의 스킬을 모두 설치해 줘.
 ```
 
-설치 후 다음 대화 차례부터 바로 사용할 수 있으며, 목록에 나타나지 않으면 Codex를 다시 시작하세요.
+특정 스킬만 골라 설치할 수도 있습니다. (예: 업무 3종만 설치하거나 `pdftomd`만 설치)
 
-## 스킬별 안내
+```text
+$skill-installer https://github.com/myflair77/Skills/tree/main/skills/task-analysis 에 있는 스킬을 설치해 줘.
+```
 
-### `pdftomd`
+### 2) Antigravity / Claude Code 등 범용 AI 에이전트
+
+저장소를 클론한 뒤 원하는 `skills/<스킬명>` 폴더를 사용 중인 에이전트의 스킬 디렉터리에 복사하면 바로 사용할 수 있습니다.
+
+```bash
+git clone https://github.com/myflair77/Skills.git
+```
+
+---
+
+## 업무 3종 스킬 (`task-analysis` · `task-execution` · `task-archive`) 안내
+
+업무의 전체 흐름을 **읽기 전용 분석 → 안전한 실행·검증 → 완료 태스크 아카이빙** 3단계로 나누어 관리합니다.
+
+```text
+1. /작업분석 (task-analysis)  : 폴더·자료 파악, 기존 작업 연결, 실행 명세 도출, 업무 노트 생성
+2. /작업처리 (task-execution) : 참고 파일 보호·서식 보존으로 문서 작성·검증, 업무 노트 갱신
+3. /작업정리 (task-archive)   : 완료된 태스크 폴더를 아카이브 위치로 이동, 노트 내 모든 경로·역참조 링크 자동 갱신
+```
+
+### 내 PC에 맞게 커스터마이징하기 (첫 실행 온보딩)
+
+이 스킬들은 개인·조직마다 다른 설정을 스킬 본문과 분리해 **`~/.config/task-skills/profile.yaml`** (Windows: `%USERPROFILE%\.config\task-skills\profile.yaml`)에 저장합니다.
+
+- **대화형 초기 설정**: 설치 후 처음 실행하면 에이전트가 4가지 간단한 질문(업무 유형, 노트 저장 방식, 폴더명·파일명 규칙, 주로 쓰는 채널)을 통해 본인 PC에 맞는 `profile.yaml`을 자동으로 만들어 줍니다.
+- **프리셋 바로 쓰기**: [presets/](presets) 폴더에 업무 유형별 예시 설정이 준비되어 있습니다.
+  - [public-admin.yaml](presets/public-admin.yaml) — 공공기관·행정 업무용
+  - [corporate.yaml](presets/corporate.yaml) — 일반 기업·팀 협업용
+  - [minimal.yaml](presets/minimal.yaml) — 노트 저장 없이 채팅 분석·처리만 가볍게 쓰는 용도
+- **쓰면서 나만의 스킬로 진화**: 사용 중 `"내 업무 규칙에 OO 추가해 줘"` 또는 `"작업 스킬 설정 바꿔줘"`라고 말하면 `profile.yaml`의 `custom_rules` 등에 반영되며, 나중에 GitHub에서 스킬을 업데이트해도 개인 설정은 덮어쓰이지 않습니다.
+
+### 추천 워크플로우 가이드 (선택 사항 · 자유 변경 가능)
+
+처음 시작하시는 분을 위한 권장 기본값이며, 본인의 방식이 있다면 온보딩이나 설정 수정으로 자유롭게 바꿀 수 있습니다.
+
+1. **업무 노트 저장 방식 & 추천 뷰어**
+   - 업무 노트는 특정 앱에 종속되지 않는 표준 **Markdown(`.md`)**으로 저장되며, 장황하지 않고 5초 안에 현황을 파악할 수 있는 **5개 섹션 구조**(`업무 요약`, `할 일과 확인 사항`, `확정 사항과 근거`, `산출물과 참고 자료`, `처리 이력`)를 사용합니다.
+   - **저장 위치 3가지**:
+     - `central` *(권장)*: 하나의 지정 폴더에 `<태스크폴더명>.md`로 모아 전체 업무를 한눈에 관리
+     - `per-task`: 각 태스크 폴더 안에 `업무노트.md`로 묶어 관리
+     - `none`: 노트 저장 없이 채팅으로만 결과 확인
+   - **추천 뷰어**:
+     - **Obsidian**: 업무 노트를 한 폴더에 모아 링크·태그·검색으로 관리하려는 분
+     - **[MangoMD](https://github.com/myflair77/MangoMD)**: Obsidian 없이도 Windows에서 로컬 `.md` 업무 노트를 가볍게 바로 열어보고 편집하려는 분
+2. **추천 폴더명 & 산출물 파일명 규칙**
+   - **업무 폴더명**: `YYMMDD <공문·메일 제목 또는 태스크명>` (예: `261205 하반기 예산 집행 현황 조사`) — 시간순 자동 정렬, 원문 제목 검색, 노트·채팅 제목과의 1:1 일치에 유리합니다.
+   - **산출물 파일명**: `{원본명}({부서/약칭}) v{버전}({YYMMDD}).{확장자}` (약칭 미지정 시 괄호 생략, 원본과 같은 폴더에 저장) — 원본 서식명을 보존하고 수정 이력을 덮어쓰기 없이 관리합니다.
+3. **Inbox 기반 태스크 관리 (`00. Inbox(태스크)` → `/작업정리`)**
+   - 새 공문이나 메일을 받았을 때 보관 폴더를 미리 고민하지 않고, 진행 중인 태스크를 일단 하나의 Inbox 폴더(예: `D:\00. Inbox(태스크)`)에 모아 한눈에 관리할 수 있습니다.
+   - 업무가 끝나면 `/작업정리` (`$task-archive`)가 완료 여부를 확인해 적절한 아카이브 폴더를 추천하고, 승인 후 폴더를 이동하면서 **업무 노트와 다른 노트의 역참조 경로 링크까지 자동으로 갱신**합니다.
+4. **채팅창 운영 팁 (1태스크 = 1채팅창 + 별도 일괄 정리)**
+   - **작업분석·작업처리**: 하나의 태스크마다 하나의 채팅창을 쓰면 다른 업무와 문맥이 섞이지 않고, `폴더명 = 업무 노트명 = 채팅창 제목`이 1:1로 일치해 관리가 깔끔합니다. (새 채팅창이나 다른 에이전트로 옮겨도 업무 노트가 기억의 본체 역할을 합니다.)
+   - **작업정리**: 태스크 채팅창을 일일이 열 필요 없이, **별도의 정리용 채팅창 하나**에서 `/작업정리`를 호출하면 Inbox의 완료 폴더 여러 건을 **일괄 검토표로 한 번에 승인·정리**할 수 있습니다. (단건으로 현재 태스크만 바로 정리하는 것도 가능합니다.)
+
+---
+
+## `pdftomd` 안내
 
 PDF를 요약하지 않고 원문 구조와 의미를 보존한 주제별 Markdown·Obsidian 노트로 변환하고 검수하는 스킬입니다.
 
@@ -45,19 +98,9 @@ $pdftomd 이 PDF를 조사하고 분할 방식과 시범 변환을 준비해 줘
 - 실제 작업에는 PDF 읽기·렌더링과 파일 작성이 가능한 실행 환경이 필요합니다. (이 저장소는 관련 프로그램을 자동 설치하지 않습니다.)
 - 사용 중 생성되는 `data/recommendation-history.jsonl`은 설치된 스킬 폴더의 개인 데이터이며 Git에서 제외합니다.
 
-### `task-analysis` & `task-execution` (작업분석 / 작업처리)
-
-업무 폴더의 요청·마감·현황을 분석하고(`task-analysis`), 확정된 실제 업무를 처리·검증(`task-execution`)하며 동일한 Obsidian 업무일지를 함께 관리하는 스킬입니다.
-
-```text
-$task-analysis 이 업무 폴더의 요청과 마감을 정리해 줘: <폴더 경로>
-$task-execution 방금 정리한 목록으로 답변서를 작성하고 같은 업무일지를 갱신해 줘.
-```
-
-- 처음 사용할 때 현재 PC의 업무일지 폴더, 템플릿 파일, 부서 약칭을 함께 알려주면 두 스킬이 같은 노트를 사용합니다.
-- 별도 설정 없이도 작업 폴더만 지정해 바로 시작할 수 있습니다.
+---
 
 ## 배포 범위와 업데이트
 
-- 이 저장소에는 각 스킬의 지침 파일(`SKILL.md`, `agents/openai.yaml`, `references/` 등)만 포함하며, 개인 문서·PDF·변환 노트·이미지·추천 이력 등 개인 데이터는 포함하지 않습니다.
-- GitHub에 변경 사항을 올려도 이미 설치한 스킬이 자동으로 업데이트되지는 않습니다. 업데이트 시 개인 `data/` 폴더를 보존하고 지침 파일만 교체하세요.
+- 이 저장소에는 각 스킬의 지침 파일(`SKILL.md`, `agents/openai.yaml`, `references/`)과 범용 예시 프리셋(`presets/`)만 포함하며, 개인 문서·PDF·변환 노트·로컬 프로필 등 개인 데이터는 포함하지 않습니다.
+- GitHub에 변경 사항을 올려도 이미 설치한 스킬이 자동으로 업데이트되지는 않습니다. 업데이트 시 `~/.config/task-skills/profile.yaml`과 각 스킬의 개인 `data/` 폴더는 유지한 채 지침 파일만 교체하세요.

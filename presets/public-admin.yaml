@@ -1,0 +1,55 @@
+# 공공기관·행정 업무용 프리셋
+# 사용 방법: 이 파일을 ~/.config/task-skills/profile.yaml 로 복사한 뒤
+# 본인 PC의 경로와 부서 약칭에 맞게 수정하거나, 에이전트에게 "작업 스킬 설정 수정해 줘"라고 요청하세요.
+version: 1
+
+user:
+  org_name: ""                       # 예: "OO시청" 또는 "OO기관"
+  team_short_name: ""                # 예: "기획과" (미지정 시 파일명에서 괄호와 약칭 생략)
+  role_context: "공공기관 행정·사업·예산 관리"
+
+workspace:
+  inbox_folder: ""                   # 예: "D:\\00. Inbox(태스크)" (진행 중인 태스크를 한곳에 모아볼 때 지정)
+  archive_roots: []                  # 예: ["D:\\01. 사업관리", "D:\\02. 예산", "D:\\03. 일반행정"]
+
+note:
+  mode: "central"                    # central(한 폴더에 모으기) | per-task(태스크 폴더 내 저장) | none(저장 안 함)
+  viewer: "obsidian"                 # obsidian | mangomd | markdown
+  folder: ""                         # central 모드일 때 업무 노트 폴더 절대 경로 (비워두면 <작업폴더>/업무일지)
+  per_task_filename: "업무노트.md"    # per-task 모드일 때 파일명 ("{폴더명}.md" 지정 가능)
+  template_path: ""                  # 사용자 YAML 템플릿 경로 (비워두면 기본 YAML + 5개 섹션 사용)
+  sections:
+    - "업무 요약"
+    - "할 일과 확인 사항"
+    - "확정 사항과 근거"
+    - "산출물과 참고 자료"
+    - "처리 이력"
+
+naming:
+  folder_rule: "YYMMDD {제목}"                           # 권장: YYMMDD + 공백 + 공문/메일 제목 또는 태스크명
+  file_rule: "{원본명}({약칭}) v{버전}({YYMMDD})"         # 권장: 원본 서식명 유지 + (부서약칭) + 버전 + 실제 작성일
+  save_in_same_folder: true                              # 수정본을 원본 파일과 같은 폴더에 저장
+
+channels:
+  allowed:
+    - "공문"
+    - "행정메일"
+    - "기관메일"
+    - "기관메신저"
+    - "일반메신저"
+    - "구두"
+    - "전자유통시스템"
+  aliases:
+    전화: "구두"
+    메신저: "기관메신저"
+    이메일: "행정메일"
+
+recipient_format: "{기관명} {부서명}({담당자})"
+
+agent_behavior:
+  rename_chat_on_folder: true        # 에이전트가 채팅 이름 변경 도구를 지원할 때만 수행
+  confirm_before_computer_use: true  # 화면 조작(Computer Use) 시작 전 반드시 사용자 동의 요청
+
+custom_rules:
+  - "예산·사업비 자료에서는 전체 내시액과 증감액, 국비·도비·시군비 등 재원 구분을 명확히 표시한다."
+  - "이전 요구안·계수조정안·작성본을 확정 예산·승인본·제출본으로 단정하지 않는다."

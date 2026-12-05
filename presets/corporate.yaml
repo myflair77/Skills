@@ -1,0 +1,55 @@
+# 일반 기업·팀 업무용 프리셋
+# 사용 방법: 이 파일을 ~/.config/task-skills/profile.yaml 로 복사한 뒤
+# 본인 PC의 경로와 팀/작성자 약칭에 맞게 수정하거나, 에이전트에게 "작업 스킬 설정 수정해 줘"라고 요청하세요.
+version: 1
+
+user:
+  org_name: ""                       # 예: "OO컴퍼니"
+  team_short_name: ""                # 예: "기획팀" 또는 이니셜 (미지정 시 파일명에서 괄호와 약칭 생략)
+  role_context: "일반 기업·팀 프로젝트 및 협업 업무"
+
+workspace:
+  inbox_folder: ""                   # 예: "D:\\00. Inbox(태스크)" (진행 중인 태스크를 한곳에 모아볼 때 지정)
+  archive_roots: []                  # 예: ["D:\\01. 프로젝트", "D:\\02. 운영", "D:\\03. 보고자료"]
+
+note:
+  mode: "central"                    # central(한 폴더에 모으기) | per-task(태스크 폴더 내 저장) | none(저장 안 함)
+  viewer: "mangomd"                  # obsidian | mangomd | markdown (Windows 로컬 뷰어로 MangoMD 추천)
+  folder: ""                         # central 모드일 때 업무 노트 폴더 절대 경로 (비워두면 <작업폴더>/업무일지)
+  per_task_filename: "업무노트.md"    # per-task 모드일 때 파일명 ("{폴더명}.md" 지정 가능)
+  template_path: ""                  # 사용자 YAML 템플릿 경로 (비워두면 기본 YAML + 5개 섹션 사용)
+  sections:
+    - "업무 요약"
+    - "할 일과 확인 사항"
+    - "확정 사항과 근거"
+    - "산출물과 참고 자료"
+    - "처리 이력"
+
+naming:
+  folder_rule: "YYMMDD {제목}"                           # 권장: YYMMDD + 공백 + 메일/요청 제목 또는 태스크명
+  file_rule: "{원본명}({약칭}) v{버전}({YYMMDD})"         # 약칭 미지정 시 "{원본명} v{버전}({YYMMDD})" 적용
+  save_in_same_folder: true                              # 수정본을 원본 파일과 같은 폴더에 저장
+
+channels:
+  allowed:
+    - "이메일"
+    - "사내메신저"
+    - "협업툴"
+    - "구두"
+    - "문서·공문"
+  aliases:
+    전화: "구두"
+    슬랙: "사내메신저"
+    팀즈: "사내메신저"
+    지라: "협업툴"
+    노션: "협업툴"
+
+recipient_format: "{회사/팀}({담당자})"
+
+agent_behavior:
+  rename_chat_on_folder: true        # 에이전트가 채팅 이름 변경 도구를 지원할 때만 수행
+  confirm_before_computer_use: true  # 화면 조작(Computer Use) 시작 전 반드시 사용자 동의 요청
+
+custom_rules: []
+  # 필요에 따라 나만의 업무 규칙을 자유롭게 추가하세요.
+  # 예: "대외 발송 문서는 작성 완료 후 맞춤법과 수치 합계를 마지막으로 한 번 더 대조한다."
