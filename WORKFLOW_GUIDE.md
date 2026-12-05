@@ -81,10 +81,14 @@
 > **언제든 대화로 진화시키기**  
 > 사용하다가 *"작업 스킬 설정 바꿔줘"*, *"내 업무 규칙에 OO 추가해 줘"*라고 말하면 `SKILL.md`를 직접 고치지 않고도 `profile.yaml`이 계속 본인 업무에 맞게 진화합니다.
 
-### ③ 추천 업무 노트 뷰어
+### ③ 추천 Markdown 뷰어 (Obsidian & MangoMD)
+
+업무 노트와 폴더 설계 초안(`folder-plan-draft.md`)은 모두 `.md` 파일로 저장되므로, Markdown 뷰어가 설치되어 있으면 훨씬 편리하게 활용할 수 있습니다.
 
 - **Obsidian**: 업무 노트를 한 폴더에 모아 태그·링크·그래프로 통합 관리하려는 분께 추천합니다.
-- **[MangoMD](https://github.com/myflair77/MangoMD)**: Obsidian 없이도 Windows에서 로컬 `.md` 업무 노트와 `folder-plan-draft.md`를 가볍게 바로 열어보고 편집하려는 분께 추천합니다.
+- **[MangoMD](https://github.com/myflair77/MangoMD)** *(Windows x64 설치형)*: Obsidian을 쓰지 않는 Windows 사용자를 위한 로컬 Markdown 뷰어·편집기입니다.
+  - **특징**: 별도 로그인이나 볼트 설정 없이 `.md` 파일을 바로 열고 편집할 수 있으며, Windows 탐색기 우클릭(`MangoMD로 열기` / `MangoMD로 PDF 변환`), PDF/DOCX/ODT/PNG 내보내기, 자동 업데이트를 지원합니다.
+  - **다운로드 방법**: [MangoMD 최신 릴리스 페이지](https://github.com/myflair77/MangoMD/releases/latest)에서 `MangoMD-Setup-<버전>-x64.exe` 설치 파일을 내려받아 실행하세요.
 
 ---
 

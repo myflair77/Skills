@@ -80,9 +80,10 @@ git clone https://github.com/myflair77/Skills.git
      - `central` *(권장)*: 하나의 지정 폴더에 `<태스크폴더명>.md`로 모아 전체 업무를 한눈에 관리
      - `per-task`: 각 태스크 폴더 안에 `업무노트.md`로 묶어 관리
      - `none`: 노트 저장 없이 채팅으로만 결과 확인
-   - **추천 뷰어**:
+   - **추천 Markdown 뷰어** (업무 노트와 폴더 초안 `.md` 파일을 보기 편하게 열어보는 도구):
      - **Obsidian**: 업무 노트를 한 폴더에 모아 링크·태그·검색으로 관리하려는 분
-     - **[MangoMD](https://github.com/myflair77/MangoMD)**: Obsidian 없이도 Windows에서 로컬 `.md` 업무 노트를 가볍게 바로 열어보고 편집하려는 분
+     - **[MangoMD](https://github.com/myflair77/MangoMD)** *(Windows x64 설치형)*: Obsidian 없이도 별도 로그인이나 볼트 설정 없이 로컬 `.md` 파일을 바로 열고 편집할 수 있는 가벼운 뷰어·편집기입니다. 탐색기 우클릭(`MangoMD로 열기`, `MangoMD로 PDF 변환`), PDF/DOCX/PNG 내보내기, 자동 업데이트를 지원합니다.
+       - **다운로드**: [MangoMD 최신 릴리스 페이지](https://github.com/myflair77/MangoMD/releases/latest)에서 `MangoMD-Setup-<버전>-x64.exe`를 내려받아 실행하세요.
 2. **추천 폴더명 & 산출물 파일명 규칙**
    - **업무 폴더명**: `YYMMDD <공문·메일 제목 또는 태스크명>` (예: `261205 하반기 예산 집행 현황 조사`) — 시간순 자동 정렬, 원문 제목 검색, 노트·채팅 제목과의 1:1 일치에 유리합니다.
    - **산출물 파일명**: `{원본명}({부서/약칭}) v{버전}({YYMMDD}).{확장자}` (약칭 미지정 시 괄호 생략, 원본과 같은 폴더에 저장) — 원본 서식명을 보존하고 수정 이력을 덮어쓰기 없이 관리합니다.
