@@ -56,3 +56,15 @@
 /skills/task-archive/references/*
 !/skills/task-archive/references/onboarding-and-profile.md
 !/skills/task-archive/references/note-protocol.md
+
+!/skills/workspace-organize/
+/skills/workspace-organize/*
+!/skills/workspace-organize/SKILL.md
+!/skills/workspace-organize/agents/
+!/skills/workspace-organize/references/
+/skills/workspace-organize/agents/*
+!/skills/workspace-organize/agents/openai.yaml
+/skills/workspace-organize/references/*
+!/skills/workspace-organize/references/folder-design-patterns.md
+!/skills/workspace-organize/references/safe-migration-protocol.md
+!/skills/workspace-organize/references/onboarding-and-profile.md

@@ -8,6 +8,7 @@ Codex, Antigravity, Claude Code 등 AI 에이전트에서 사용하는 개인·�
 | 스킬 | 호출명 | 용도 |
 |---|---|---|
 | [pdftomd](skills/pdftomd) | `$pdftomd` | 원문 구조와 의미를 보존해 PDF를 주제별 Markdown·Obsidian 노트로 변환·검수 |
+| [workspace-organize](skills/workspace-organize) | `$workspace-organize` / `/폴더정리` | PC·전임자 폴더를 먼저 스캔해 업무 영역을 추론하고, 맞춤형 폴더 체계 설계·안전 이주 및 프로필 연동 |
 | [task-analysis](skills/task-analysis) | `$task-analysis` / `/작업분석` | 업무 폴더·자료를 분석해 근거 있는 우선순위별 할 일·실행 명세 정리 및 업무 노트 작성 |
 | [task-execution](skills/task-execution) | `$task-execution` / `/작업처리` | 참고 파일 보호·원본 서식 보존 원칙으로 확정된 업무를 실행·검증하고 업무 노트 갱신 |
 | [task-archive](skills/task-archive) | `$task-archive` / `/작업정리` | Inbox의 완료된 태스크 폴더를 적절한 아카이브 위치로 추천·이동하고 업무 노트의 모든 경로 링크 일괄 갱신 |
@@ -21,7 +22,7 @@ Codex, Antigravity, Claude Code 등 AI 에이전트에서 사용하는 개인·�
 전체 스킬을 한 번에 설치하려면 Codex에 아래 문장을 입력하세요.
 
 ```text
-$skill-installer https://github.com/myflair77/Skills 저장소에서 skills/pdftomd, skills/task-analysis, skills/task-execution, skills/task-archive 경로의 스킬을 모두 설치해 줘.
+$skill-installer https://github.com/myflair77/Skills 저장소에서 skills/pdftomd, skills/workspace-organize, skills/task-analysis, skills/task-execution, skills/task-archive 경로의 스킬을 모두 설치해 줘.
 ```
 
 특정 스킬만 골라 설치할 수도 있습니다. (예: 업무 3종만 설치하거나 `pdftomd`만 설치)
@@ -40,15 +41,21 @@ git clone https://github.com/myflair77/Skills.git
 
 ---
 
-## 업무 3종 스킬 (`task-analysis` · `task-execution` · `task-archive`) 안내
+## 업무·작업 4종 스킬 (`workspace-organize` · `task-analysis` · `task-execution` · `task-archive`) 안내
 
-업무의 전체 흐름을 **읽기 전용 분석 → 안전한 실행·검증 → 완료 태스크 아카이빙** 3단계로 나누어 관리합니다.
+### 먼저 이해하기: '업무(Work)' vs '작업(Task)'
+- **업무(Work)**: 내가 맡은 역할·기능·사업 영역 전체 (예: `01. 예산관리`, `02. OO사업`) → **`/폴더정리`**로 세우는 **상단 고정 폴더 뼈대(1~2단계)**
+- **작업(Task)**: 그 업무를 구성하는 개별 공문·요청·과제 조각 (예: `261205 하반기 예산 집행 현황 조사`) → **`/작업분석`·`/작업처리`**로 수행하고 **`/작업정리`**로 해당 업무 폴더 **하단에 쌓아두는 개별 폴더**
 
 ```text
-1. /작업분석 (task-analysis)  : 폴더·자료 파악, 기존 작업 연결, 실행 명세 도출, 업무 노트 생성
-2. /작업처리 (task-execution) : 참고 파일 보호·서식 보존으로 문서 작성·검증, 업무 노트 갱신
-3. /작업정리 (task-archive)   : 완료된 태스크 폴더를 아카이브 위치로 이동, 노트 내 모든 경로·역참조 링크 자동 갱신
+0. /폴더정리 (workspace-organize) : PC·전임자 폴더 현황 스캔 → 업무 맞춤형 폴더 뼈대 설계·안전 이주 → profile.yaml 연동
+1. /작업분석 (task-analysis)      : 작업 폴더·자료 파악, 기존 작업 연결, 실행 명세 도출, 업무 노트 생성
+2. /작업처리 (task-execution)     : 참고 파일 보호·서식 보존으로 문서 작성·검증, 업무 노트 갱신
+3. /작업정리 (task-archive)       : 완료된 작업 폴더를 아카이브 업무 폴더 하단으로 이동, 노트·역참조 링크 일괄 갱신
 ```
+
+> **폴더 정리가 처음이거나 전임자 PC를 물려받으셨다면?**  
+> 먼저 `/폴더정리`로 기존 폴더를 읽기 전용 스캔해 업무 영역과 폴더 뼈대부터 잡아 두세요. 한 번에 끝내려 서두르지 않고 **사용자와 반복 상호작용하며 완성해 가는 방식**으로 동작합니다. 번호 ID(`F01`)나 체크포인트 초안 파일(`folder-plan-draft.md`)로 쉽게 수정하고, 원하는 시점에 멈췄다가 다음 대화에서 이어서 정리할 수 있으며, 삭제 금지·시범 이동·이동 로그 원칙으로 안전하게 이주합니다.
 
 ### 내 PC에 맞게 커스터마이징하기 (첫 실행 온보딩)
 
