@@ -2,6 +2,12 @@
 !/.gitignore
 !/README.md
 !/WORKFLOW_GUIDE.md
+!/docs/
+/docs/*
+!/docs/images/
+/docs/images/*
+!/docs/images/workflow-overview.jpg
+!/docs/images/work-vs-task-structure.jpg
 !/presets/
 /presets/*
 !/presets/public-admin.yaml
