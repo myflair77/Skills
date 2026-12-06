@@ -6,8 +6,7 @@
 /docs/*
 !/docs/images/
 /docs/images/*
-!/docs/images/workflow-overview.jpg
-!/docs/images/work-vs-task-structure.jpg
+!/docs/images/*.jpg
 !/presets/
 /presets/*
 !/presets/public-admin.yaml
