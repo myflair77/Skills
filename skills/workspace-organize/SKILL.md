@@ -98,7 +98,7 @@ description: 사용자가 /폴더정리, $workspace-organize, $폴더정리 또�
 
 ## 5단계: 업무 3종 스킬 생태계 연동 및 완료 보고
 
-1. **기존 업무 노트 경로 갱신 제안**: `~/.config/task-skills/profile.yaml`에 `note.folder`가 등록되어 있고 기존 파일을 이동했다면, 이동 매핑 로그를 근거로 기존 업무 노트(`.md`) 내부의 깨진 절대 경로 링크도 함께 갱신할지 묻고 승인 시 갱신한다.
+1. **기존 작업 노트 경로 갱신 제안**: `~/.config/task-skills/profile.yaml`에 `note.folder`가 등록되어 있고 기존 파일을 이동했다면, 이동 매핑 로그를 근거로 기존 작업 노트(`.md`) 내부의 깨진 절대 경로 링크도 함께 갱신할지 묻고 승인 시 갱신한다.
 2. **`profile.yaml` 자동 연동**: 사용자가 원하면 `references/onboarding-and-profile.md` 규격에 맞춰 `~/.config/task-skills/profile.yaml`의 `workspace.inbox_folder`와 `workspace.archive_roots`를 새로 만든 폴더 체계로 자동 반영한다.
 3. **최종(또는 중간) 보고 및 다음 이어가기 안내**:
    - 이번 세션에서 생성·정리된 폴더 체계와 이동 결과(성공/보류/실패 건수), `folder-plan-draft.md`의 최신 체크포인트 상태

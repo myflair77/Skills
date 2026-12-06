@@ -1,5 +1,5 @@
 # 가벼운 사용(노트 저장 없음) 프리셋
-# 별도 업무 노트를 만들지 않고 채팅 답변과 파일 작업에만 집중하고 싶을 때 사용합니다.
+# 별도 작업 노트를 만들지 않고 채팅 답변과 파일 작업에만 집중하고 싶을 때 사용합니다.
 version: 1
 
 user:
@@ -12,10 +12,10 @@ workspace:
   archive_roots: []
 
 note:
-  mode: "none"                       # 업무 노트 파일 생성·갱신 안 함 (채팅에만 결과 보고)
+  mode: "none"                       # 작업 노트 파일 생성·갱신 안 함 (채팅에만 결과 보고)
   viewer: "markdown"
   folder: ""
-  per_task_filename: "업무노트.md"
+  per_task_filename: "작업노트.md"
   template_path: ""
 
 naming:

@@ -15,8 +15,8 @@ workspace:
 note:
   mode: "central"                    # central(한 폴더에 모으기) | per-task(태스크 폴더 내 저장) | none(저장 안 함)
   viewer: "obsidian"                 # obsidian | mangomd | markdown
-  folder: ""                         # central 모드일 때 업무 노트 폴더 절대 경로 (비워두면 <작업폴더>/업무일지)
-  per_task_filename: "업무노트.md"    # per-task 모드일 때 파일명 ("{폴더명}.md" 지정 가능)
+  folder: ""                         # central 모드일 때 작업 노트 폴더 절대 경로 (비워두면 <작업폴더>/업무일지)
+  per_task_filename: "작업노트.md"    # per-task 모드일 때 파일명 ("{폴더명}.md" 지정 가능)
   template_path: ""                  # 사용자 YAML 템플릿 경로 (비워두면 기본 YAML + 5개 섹션 사용)
   sections:
     - "업무 요약"

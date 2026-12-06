@@ -63,7 +63,7 @@
 
 ---
 
-## 7. 기존 업무 노트(`.md`) 경로 일괄 갱신
+## 7. 기존 작업 노트(`.md`) 경로 일괄 갱신
 
-- `~/.config/task-skills/profile.yaml`에 `note.folder`가 설정되어 있고 기존 작업 폴더들이 이동되거나 이름이 변경된 경우, `folder-migration-log-YYMMDD.md`의 매핑표를 근거로 기존 업무 노트 안의 깨진 절대 경로(Windows 경로 `\`·슬래시 `/`·`file:///` URI 포함)를 일괄 갱신할지 묻는다.
+- `~/.config/task-skills/profile.yaml`에 `note.folder`가 설정되어 있고 기존 작업 폴더들이 이동되거나 이름이 변경된 경우, `folder-migration-log-YYMMDD.md`의 매핑표를 근거로 기존 작업 노트 안의 깨진 절대 경로(Windows 경로 `\`·슬래시 `/`·`file:///` URI 포함)를 일괄 갱신할지 묻는다.
 - 사용자가 승인하면 경로를 갱신하고, 갱신된 노트 목록과 치환 건수, 잔존 이전 경로 0건 여부를 검증해 보고한다.
