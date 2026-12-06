@@ -23,7 +23,7 @@ description: 사용자가 /폴더정리, $workspace-organize, $폴더정리 또�
 ## 0단계: 기존 진행 상태(체크포인트) 및 업데이트 요청 확인
 
 - 사용자가 `"스킬 업데이트해 줘"` 또는 `"작업 스킬 설정 수정"`을 요청한 경우 `references/onboarding-and-profile.md`를 읽고 **안전 업데이트 절차**(개인 `profile.yaml` 보존 후 최신 지침만 교체) 또는 설정 수정을 수행한다.
-- 대상 경로에 기존 **`folder-plan-draft.md`**나 **`folder-migration-log-*.md`**가 이미 있는지 먼저 확인한다.
+- 대상 경로에 기존 `folder-plan-draft.md`나 `folder-migration-log-*.md`가 이미 있는지 먼저 확인한다.
 - **이미 있으면**: 처음부터 다시 스캔하지 않고, 지난번에 어디까지 확정·이주했는지(완료 영역 `[x]` / 남은 영역 `[ ]` / 보류 항목)를 3~4줄로 요약해 보여주고 **"남은 영역 이어서 진행 / 기존 구조 부분 수정 / 새로 스캔"** 중 선택하게 한다.
 - **없으면**: 아래 1단계 현황 스캔부터 시작한다.
 
@@ -34,7 +34,7 @@ description: 사용자가 /폴더정리, $workspace-organize, $폴더정리 또�
 백지 상태에서 업무를 설명하게 하지 말고, **항상 AI가 먼저 대상 경로를 읽기 전용으로 스캔**해 초안을 잡는다.
 
 1. 대상 경로(예: `D:\`, `D:\업무`, `바탕화면` 등)가 주어지지 않았으면 정리할 루트 경로만 짧게 묻는다.
-2. 백그라운드 스크립트(PowerShell/Python)로 **1~3단계 폴더 트리, 폴더별 파일 수·총 용량·최근 수정일·대표 파일명 샘플(3~5개)**을 빠르게 수집한다. (`references/safe-migration-protocol.md`의 **절대 보호 구역**—OS·시스템·설치 앱·`.git`·`.obsidian` 등—은 자동 제외한다.)
+2. 백그라운드 스크립트(PowerShell/Python)로 **1~3단계 폴더 트리, 폴더별 파일 수·총 용량·최근 수정일·대표 파일명 샘플**(3~5개)을 빠르게 수집한다. (`references/safe-migration-protocol.md`의 **절대 보호 구역**—OS·시스템·설치 앱·`.git`·`.obsidian` 등—은 자동 제외한다.)
 3. `새 폴더`, `임시`, `기타`, `2025`처럼 이름만으로 정체를 알 수 없는 폴더만 내부 파일명이나 대표 문서 1~2개를 확인해 내용을 추론한다.
 4. 스캔 결과로 다음 4가지 시나리오 중 어디에 해당하는지 자동 판별한다.
    - **A. 전임자 PC 인수인계 정리** (과거·전임자 자료 혼재)
@@ -100,7 +100,7 @@ description: 사용자가 /폴더정리, $workspace-organize, $폴더정리 또�
 
 1. **업무 체계 노트(`업무체계.md`) 생성·갱신**: **`references/work-system-note.md`를 읽고** 확정된 업무 영역·1~2단계 폴더 지도·주요 반복 업무·운영 규칙·인수인계 메모를 담은 `업무체계.md`를 생성(또는 기존 사용자 메모를 보존하며 갱신)한다. 이 노트는 평소에는 내 PC 업무 지도이자 AI 분류 기준표로, 인사이동 시에는 후임자 인수인계서로 활용한다.
 2. **기존 작업 노트 경로 갱신 제안**: `~/.config/task-skills/profile.yaml`에 `note.folder`가 등록되어 있고 기존 파일을 이동했다면, 이동 매핑 로그를 근거로 기존 작업 노트(`.md`) 내부의 깨진 절대 경로 링크도 함께 갱신할지 묻고 승인 시 갱신한다.
-3. **`profile.yaml` 자동 연동**: 사용자가 원하면 `references/onboarding-and-profile.md` 규격에 맞춰 `~/.config/task-skills/profile.yaml`의 `workspace.inbox_folder`, `workspace.archive_roots`, 그리고 **`note.work_system_note`(`업무체계.md` 절대 경로)**를 자동 반영해, 이후 3종 작업 스킬이 주요 현황 표를 자동 동기화하도록 연결한다.
+3. **`profile.yaml` 자동 연동**: 사용자가 원하면 `references/onboarding-and-profile.md` 규격에 맞춰 `~/.config/task-skills/profile.yaml`의 `workspace.inbox_folder`, `workspace.archive_roots`, 그리고 `note.work_system_note`(`업무체계.md` 절대 경로)를 자동 반영해, 이후 3종 작업 스킬이 주요 현황 표를 자동 동기화하도록 연결한다.
 4. **최종(또는 중간) 보고 및 다음 이어가기 안내**:
    - 이번 세션에서 생성·정리된 폴더 체계와 이동 결과(성공/보류/실패 건수), `folder-plan-draft.md`의 최신 체크포인트 상태
    - 생성·갱신된 **`업무체계.md`** 및 이동 매핑 로그(`folder-migration-log-YYMMDD.md`) 절대 경로 링크
