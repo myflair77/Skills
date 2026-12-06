@@ -96,6 +96,7 @@ note:
   folder: ""                         # central 모드일 때 작업 노트 폴더 경로 (비워두면 <작업폴더>/업무일지)
   per_task_filename: "작업노트.md"    # per-task 모드일 때 파일명 ("{폴더명}.md" 가능)
   template_path: ""                  # 사용자 YAML 템플릿 경로 (선택)
+  work_system_note: ""               # 업무체계.md 절대 경로 (설정 시 3종 작업 스킬이 주요 현황 표를 자동 동기화)
   sections:                          # 기본 5개 섹션 (원하면 사용자 정의 가능)
     - "업무 요약"
     - "할 일과 확인 사항"

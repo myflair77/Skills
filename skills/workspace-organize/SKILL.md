@@ -96,11 +96,12 @@ description: 사용자가 /폴더정리, $workspace-organize, $폴더정리 또�
 
 ---
 
-## 5단계: 업무 3종 스킬 생태계 연동 및 완료 보고
+## 5단계: 업무 체계 노트 생성 · 3종 스킬 연동 및 보고
 
-1. **기존 작업 노트 경로 갱신 제안**: `~/.config/task-skills/profile.yaml`에 `note.folder`가 등록되어 있고 기존 파일을 이동했다면, 이동 매핑 로그를 근거로 기존 작업 노트(`.md`) 내부의 깨진 절대 경로 링크도 함께 갱신할지 묻고 승인 시 갱신한다.
-2. **`profile.yaml` 자동 연동**: 사용자가 원하면 `references/onboarding-and-profile.md` 규격에 맞춰 `~/.config/task-skills/profile.yaml`의 `workspace.inbox_folder`와 `workspace.archive_roots`를 새로 만든 폴더 체계로 자동 반영한다.
-3. **최종(또는 중간) 보고 및 다음 이어가기 안내**:
+1. **업무 체계 노트(`업무체계.md`) 생성·갱신**: **`references/work-system-note.md`를 읽고** 확정된 업무 영역·1~2단계 폴더 지도·주요 반복 업무·운영 규칙·인수인계 메모를 담은 `업무체계.md`를 생성(또는 기존 사용자 메모를 보존하며 갱신)한다. 이 노트는 평소에는 내 PC 업무 지도이자 AI 분류 기준표로, 인사이동 시에는 후임자 인수인계서로 활용한다.
+2. **기존 작업 노트 경로 갱신 제안**: `~/.config/task-skills/profile.yaml`에 `note.folder`가 등록되어 있고 기존 파일을 이동했다면, 이동 매핑 로그를 근거로 기존 작업 노트(`.md`) 내부의 깨진 절대 경로 링크도 함께 갱신할지 묻고 승인 시 갱신한다.
+3. **`profile.yaml` 자동 연동**: 사용자가 원하면 `references/onboarding-and-profile.md` 규격에 맞춰 `~/.config/task-skills/profile.yaml`의 `workspace.inbox_folder`, `workspace.archive_roots`, 그리고 **`note.work_system_note`(`업무체계.md` 절대 경로)**를 자동 반영해, 이후 3종 작업 스킬이 주요 현황 표를 자동 동기화하도록 연결한다.
+4. **최종(또는 중간) 보고 및 다음 이어가기 안내**:
    - 이번 세션에서 생성·정리된 폴더 체계와 이동 결과(성공/보류/실패 건수), `folder-plan-draft.md`의 최신 체크포인트 상태
-   - 저장된 이동 매핑 로그(`folder-migration-log-YYMMDD.md`) 절대 경로 링크
+   - 생성·갱신된 **`업무체계.md`** 및 이동 매핑 로그(`folder-migration-log-YYMMDD.md`) 절대 경로 링크
    - 남은 미정리 영역이나 `98. 정리대기` 검토 항목이 있으면 다음 세션에서 이어서 진행할 수 있음을 안내하고, 완료된 영역은 `profile.yaml`에 반영해 `/작업분석` → `/작업처리` → `/작업정리`로 바로 활용할 수 있게 연결한다.

@@ -17,6 +17,7 @@ note:
   folder: ""
   per_task_filename: "작업노트.md"
   template_path: ""
+  work_system_note: ""
 
 naming:
   folder_rule: "YYMMDD {제목}"
