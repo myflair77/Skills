@@ -48,21 +48,68 @@
 
 ---
 
-## 2. 설치 및 최초 1회 설정
+## 2. 처음 시작하기: AI 에이전트 안내 & 스킬 설치
 
-### ① 스킬 설치
+### ① Codex · Claude Code · Antigravity 처음 쓰시는 분을 위한 간단 안내
 
-- **Codex (`$skill-installer`)**
+이 스킬들은 내 PC의 폴더와 문서를 직접 읽고 정리해 주는 **로컬 AI 에이전트**에서 동작합니다. 아직 익숙하지 않더라도 **채팅창에 한국어로 말하면 에이전트가 알아서 실행**해 주므로 어렵지 않습니다.
+
+| 에이전트 | 제공사 | 특징 및 전역 스킬 폴더 | 호출 방법 |
+|---|---|---|---|
+| **Codex** | OpenAI | ChatGPT 계정 연동, `$skill-installer`로 간편 설치 (`~/.codex/skills/`) | `/작업분석`, `$task-analysis` 또는 자연어 |
+| **Claude Code** | Anthropic | Claude 계정 연동, 터미널·IDE에서 강력한 파일·문서 작업 (`~/.claude/skills/`) | `/작업분석`, `/task-analysis` 또는 자연어 |
+| **Antigravity** | Google | Google 계정 연동, IDE·CLI 통합 에이전트 (`~/.gemini/config/skills/`) | `/작업분석` 또는 자연어 요청 |
+
+> **초보자 3가지 기본 원칙**
+> 1. **작업할 폴더를 열고 시작하세요**: 에이전트에서 내 업무 드라이브나 폴더를 작업 공간으로 열거나, 채팅창에 폴더 경로(예: `D:\00. Inbox(태스크)\261205 ...`)를 알려주면 됩니다.
+> 2. **1태스크 = 1채팅창**: 새 업무를 시작할 때마다 **새 채팅창**을 열어 `/작업분석`부터 시작하면 이전 업무와 섞이지 않아 정확도가 높습니다.
+> 3. **무슨 일이든 에이전트에게 물어보세요**: 설치, 설정 변경, 업데이트 모두 터미널을 몰라도 채팅창에 한국어로 요청하면 에이전트가 처리해 줍니다.
+
+---
+
+### ② 스킬 설치 방법 1: 채팅창에서 쉽게 설치하기 (추천)
+
+터미널 명령어를 외울 필요 없이, 사용 중인 에이전트의 **채팅창에 아래 문장을 그대로 복사·붙여넣기**하세요.
+
+- **Codex 채팅창**
   ```text
   $skill-installer https://github.com/myflair77/Skills 저장소에서 skills/workspace-organize, skills/task-analysis, skills/task-execution, skills/task-archive 경로의 스킬을 모두 설치해 줘.
   ```
-- **Antigravity / Claude Code 등 범용 에이전트**
+- **Claude Code 채팅창**
+  ```text
+  https://github.com/myflair77/Skills 저장소에서 skills/workspace-organize, skills/task-analysis, skills/task-execution, skills/task-archive 네 폴더를 내 Claude Code 전역 스킬 폴더(~/.claude/skills/)에 설치해 줘.
+  ```
+- **Antigravity 채팅창**
+  ```text
+  https://github.com/myflair77/Skills 저장소에서 skills/workspace-organize, skills/task-analysis, skills/task-execution, skills/task-archive 네 폴더를 내 Antigravity 전역 스킬 폴더(~/.gemini/config/skills/)에 설치해 줘.
+  ```
+
+*(※ 1개 스킬만 먼저 써 보고 싶다면 위 문장에서 원하는 스킬 이름 1개만 남기면 됩니다. 설치 후 바로 인식되지 않으면 새 채팅창을 열거나 앱을 한 번 재시작하세요.)*
+
+---
+
+### ③ 스킬 설치 방법 2: 터미널에서 직접 설치하기 (부가 방법)
+
+터미널 사용에 익숙하다면 저장소를 클론한 뒤 각 에이전트의 전역 스킬 폴더로 복사할 수도 있습니다.
+
+- **Windows PowerShell**
+  ```powershell
+  git clone https://github.com/myflair77/Skills.git
+  # Antigravity 예시 (Claude Code는 .claude\skills\, Codex는 .codex\skills\ 로 변경)
+  New-Item -ItemType Directory -Force "$env:USERPROFILE\.gemini\config\skills" | Out-Null
+  Copy-Item -Recurse .\Skills\skills\workspace-organize, .\Skills\skills\task-analysis, .\Skills\skills\task-execution, .\Skills\skills\task-archive "$env:USERPROFILE\.gemini\config\skills\"
+  ```
+- **macOS / Linux**
   ```bash
   git clone https://github.com/myflair77/Skills.git
+  # Antigravity 예시 (Claude Code는 ~/.claude/skills/, Codex는 ~/.codex/skills/ 로 변경)
+  mkdir -p ~/.gemini/config/skills
+  cp -r Skills/skills/{workspace-organize,task-analysis,task-execution,task-archive} ~/.gemini/config/skills/
   ```
-  클론한 저장소의 `skills/<스킬명>` 폴더를 사용 중인 에이전트의 스킬 디렉터리에 복사합니다.
 
-### ② 첫 실행 대화형 온보딩 (YAML을 몰라도 OK)
+---
+
+### ④ 첫 실행 대화형 온보딩 (YAML을 몰라도 OK)
 
 설치 후 스킬을 처음 호출하면, `~/.config/task-skills/profile.yaml`이 없을 때 에이전트가 **4가지 간단한 질문**으로 본인 PC에 맞는 설정 파일을 자동 생성해 줍니다.
 
@@ -81,7 +128,7 @@
 > **언제든 대화로 진화시키기**  
 > 사용하다가 *"작업 스킬 설정 바꿔줘"*, *"내 업무 규칙에 OO 추가해 줘"*라고 말하면 `SKILL.md`를 직접 고치지 않고도 `profile.yaml`이 계속 본인 업무에 맞게 진화합니다.
 
-### ③ 추천 Markdown 뷰어 (Obsidian & MangoMD)
+### ⑤ 추천 Markdown 뷰어 (Obsidian & MangoMD)
 
 업무 노트와 폴더 설계 초안(`folder-plan-draft.md`)은 모두 `.md` 파일로 저장되므로, Markdown 뷰어가 설치되어 있으면 훨씬 편리하게 활용할 수 있습니다.
 

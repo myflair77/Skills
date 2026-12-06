@@ -15,29 +15,40 @@ Codex, Antigravity, Claude Code 등 AI 에이전트에서 사용하는 개인·�
 
 ---
 
-## 설치
+## 설치 (채팅창에서 쉽게 설치하기 — 추천)
 
-### 1) Codex (`$skill-installer`)
+터미널 명령어를 몰라도 **사용 중인 AI 에이전트 채팅창에 아래 문장을 그대로 복사·붙여넣기**하면 에이전트가 알아서 설치해 줍니다.
 
-전체 스킬을 한 번에 설치하려면 Codex에 아래 문장을 입력하세요.
-
+### 1) Codex 채팅창
 ```text
 $skill-installer https://github.com/myflair77/Skills 저장소에서 skills/pdftomd, skills/workspace-organize, skills/task-analysis, skills/task-execution, skills/task-archive 경로의 스킬을 모두 설치해 줘.
 ```
+*(특정 스킬만 설치하려면 원하는 경로만 지정하세요. 예: `https://github.com/myflair77/Skills/tree/main/skills/task-analysis`)*
 
-특정 스킬만 골라 설치할 수도 있습니다. (예: 업무 3종만 설치하거나 `pdftomd`만 설치)
-
+### 2) Claude Code 채팅창
 ```text
-$skill-installer https://github.com/myflair77/Skills/tree/main/skills/task-analysis 에 있는 스킬을 설치해 줘.
+https://github.com/myflair77/Skills 저장소에서 skills/workspace-organize, skills/task-analysis, skills/task-execution, skills/task-archive 네 폴더를 내 Claude Code 전역 스킬 폴더(~/.claude/skills/)에 설치해 줘.
 ```
 
-### 2) Antigravity / Claude Code 등 범용 AI 에이전트
-
-저장소를 클론한 뒤 원하는 `skills/<스킬명>` 폴더를 사용 중인 에이전트의 스킬 디렉터리에 복사하면 바로 사용할 수 있습니다.
-
-```bash
-git clone https://github.com/myflair77/Skills.git
+### 3) Antigravity 채팅창
+```text
+https://github.com/myflair77/Skills 저장소에서 skills/workspace-organize, skills/task-analysis, skills/task-execution, skills/task-archive 네 폴더를 내 Antigravity 전역 스킬 폴더(~/.gemini/config/skills/)에 설치해 줘.
 ```
+
+> 설치 후 새 채팅창을 열면 바로 사용할 수 있습니다. 목록에 나타나지 않으면 앱을 한 번 재시작하세요.  
+> **처음 사용하시는 분**은 [WORKFLOW_GUIDE.md](WORKFLOW_GUIDE.md)의 **에이전트별 입문 안내**를 먼저 보시면 훨씬 쉽게 시작할 수 있습니다.
+
+### (부가) 터미널에서 직접 설치하기
+
+직접 명령어로 설치하려면 저장소를 클론한 뒤 사용 중인 에이전트의 전역 스킬 폴더로 `skills/<스킬명>` 폴더를 복사하면 됩니다.
+
+- **전역 스킬 폴더 위치**: Codex `~/.codex/skills/` · Claude Code `~/.claude/skills/` · Antigravity `~/.gemini/config/skills/`
+- **예시 (Windows PowerShell — Antigravity 기준)**:
+  ```powershell
+  git clone https://github.com/myflair77/Skills.git
+  Copy-Item -Recurse .\Skills\skills\workspace-organize, .\Skills\skills\task-analysis, .\Skills\skills\task-execution, .\Skills\skills\task-archive "$env:USERPROFILE\.gemini\config\skills\"
+  ```
+  *(Claude Code는 대상 경로를 `"$env:USERPROFILE\.claude\skills\"`, Codex는 `"$env:USERPROFILE\.codex\skills\"`로 바꾸면 됩니다.)*
 
 ---
 
