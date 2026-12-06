@@ -19,6 +19,7 @@ note:
   per_task_filename: "작업노트.md"    # per-task 모드일 때 파일명 ("{폴더명}.md" 지정 가능)
   template_path: ""                  # 사용자 YAML 템플릿 경로 (비워두면 기본 YAML + 5개 섹션 사용)
   work_system_note: ""               # 업무체계.md 경로 (설정 시 작업 3종 스킬이 주요 현황 표를 자동 갱신)
+  tag_limit: "3-5"                   # 권장 3~5개 (검색 정밀도·가독성 유지용, 원하는 범위로 자유 수정)
   preferred_tags:                    # 자주 쓰는 표준 태그 목록 (본인 업무에 맞게 자유 수정)
     - "예산"
     - "자료제출"
