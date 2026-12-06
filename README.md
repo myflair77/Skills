@@ -54,7 +54,7 @@ https://github.com/myflair77/Skills 저장소에서 skills/workspace-organize, s
 
 ## 업무·작업 4종 스킬 (`workspace-organize` · `task-analysis` · `task-execution` · `task-archive`) 안내
 
-> 📖 **처음부터 끝까지 따라하는 상세 매뉴얼**: [WORKFLOW_GUIDE.md](WORKFLOW_GUIDE.md)에서 0~3단계 전체 과정, 실전 예시, 작업 노트 샘플, 운영 팁을 한눈에 확인할 수 있습니다.
+> 📖 **처음부터 끝까지 따라하는 상세 매뉴얼**: [WORKFLOW_GUIDE.md](WORKFLOW_GUIDE.md) · **발표/공유용 슬라이드**: [WORKFLOW_GUIDE.pptx](WORKFLOW_GUIDE.pptx)에서 0~3단계 전체 과정, 실전 예시, 작업 노트 샘플, 운영 팁을 한눈에 확인할 수 있습니다.
 
 ![업무·작업 4종 AI 스킬 전체 흐름](docs/images/workflow-overview.jpg)
 
