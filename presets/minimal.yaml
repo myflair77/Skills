@@ -18,6 +18,7 @@ note:
   per_task_filename: "작업노트.md"
   template_path: ""
   work_system_note: ""
+  preferred_tags: []
 
 naming:
   folder_rule: "YYMMDD {제목}"
