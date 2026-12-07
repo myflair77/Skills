@@ -9,7 +9,8 @@ $src = Join-Path $root "skills\task-analysis\references"
 $targets = @(
     @{ Dest = "skills\task-execution\references"; Files = @("onboarding-and-profile.md", "note-protocol.md", "doc-and-naming-rules.md") },
     @{ Dest = "skills\task-archive\references";   Files = @("onboarding-and-profile.md", "note-protocol.md") },
-    @{ Dest = "skills\workspace-organize\references"; Files = @("onboarding-and-profile.md") }
+    @{ Dest = "skills\workspace-organize\references"; Files = @("onboarding-and-profile.md") },
+    @{ Dest = "skills\work-status\references";    Files = @("onboarding-and-profile.md", "note-protocol.md") }
 )
 
 foreach ($t in $targets) {
@@ -22,5 +23,11 @@ foreach ($t in $targets) {
         Write-Host "Synced $file -> $($t.Dest)"
     }
 }
+
+# workspace-organize/references/work-system-note.md -> work-status/references/
+$wsnSrc = Join-Path $root "skills\workspace-organize\references\work-system-note.md"
+$wsnDst = Join-Path $root "skills\work-status\references\work-system-note.md"
+Copy-Item -Path $wsnSrc -Destination $wsnDst -Force
+Write-Host "Synced work-system-note.md -> skills\work-status\references"
 
 Write-Host "All shared references synced successfully."

@@ -12,27 +12,38 @@ Codex, Antigravity, Claude Code 등 AI 에이전트에서 사용하는 개인·�
 | [task-analysis](skills/task-analysis) | `$task-analysis` / `/작업분석` | 업무 폴더·자료를 분석해 근거 있는 우선순위별 할 일·실행 명세 정리 및 작업 노트 작성 |
 | [task-execution](skills/task-execution) | `$task-execution` / `/작업처리` | 참고 파일 보호·원본 서식 보존 원칙으로 확정된 업무를 실행·검증하고 작업 노트 갱신 |
 | [task-archive](skills/task-archive) | `$task-archive` / `/작업정리` | Inbox의 완료된 태스크 폴더를 적절한 아카이브 위치로 추천·이동하고 작업 노트의 모든 경로 링크 일괄 갱신 |
+| [work-status](skills/work-status) *(보조)* | `$work-status` / `/업무현황` | *(선택·보조)* 작업 노트·Inbox·업무 폴더를 전체 점검해 `업무현황.md`를 현행화하고 마감 브리핑·인수인계 보강 제안 |
 
 ---
 
 ## 설치 (채팅창에서 쉽게 설치하기 — 추천)
 
+> **AI 에이전트 공식 다운로드 (Windows)**: [Codex](https://openai.com/ko-KR/codex/) · [Claude(Claude Code 포함)](https://claude.com/ko/download) · [Antigravity 앱](https://antigravity.google/download) *(버튼 캡처와 입문 안내는 [WORKFLOW_GUIDE.md](WORKFLOW_GUIDE.md) 참고)*
+
 터미널 명령어를 몰라도 **사용 중인 AI 에이전트 채팅창에 아래 문장을 그대로 복사·붙여넣기**하면 에이전트가 알아서 설치해 줍니다.
 
 ### 1) Codex 채팅창
 ```text
-$skill-installer https://github.com/myflair77/Skills 저장소에서 skills/pdftomd, skills/workspace-organize, skills/task-analysis, skills/task-execution, skills/task-archive 경로의 스킬을 모두 설치해 줘.
+$skill-installer https://github.com/myflair77/Skills 저장소에서
+skills/pdftomd, skills/workspace-organize, skills/task-analysis,
+skills/task-execution, skills/task-archive 스킬을 모두 설치해 줘.
 ```
 *(특정 스킬만 설치하려면 원하는 경로만 지정하세요. 예: `https://github.com/myflair77/Skills/tree/main/skills/task-analysis`)*
 
 ### 2) Claude Code 채팅창
 ```text
-https://github.com/myflair77/Skills 저장소에서 skills/workspace-organize, skills/task-analysis, skills/task-execution, skills/task-archive 네 폴더를 내 Claude Code 전역 스킬 폴더(~/.claude/skills/)에 설치해 줘.
+https://github.com/myflair77/Skills 저장소에서
+skills/workspace-organize, skills/task-analysis,
+skills/task-execution, skills/task-archive 네 폴더를
+내 Claude Code 전역 스킬 폴더(~/.claude/skills/)에 설치해 줘.
 ```
 
 ### 3) Antigravity 채팅창
 ```text
-https://github.com/myflair77/Skills 저장소에서 skills/workspace-organize, skills/task-analysis, skills/task-execution, skills/task-archive 네 폴더를 내 Antigravity 전역 스킬 폴더(~/.gemini/config/skills/)에 설치해 줘.
+https://github.com/myflair77/Skills 저장소에서
+skills/workspace-organize, skills/task-analysis,
+skills/task-execution, skills/task-archive 네 폴더를
+내 Antigravity 전역 스킬 폴더(~/.gemini/config/skills/)에 설치해 줘.
 ```
 
 > 설치 후 새 채팅창을 열면 바로 사용할 수 있습니다. 목록에 나타나지 않으면 앱을 한 번 재시작하세요.  
@@ -46,7 +57,10 @@ https://github.com/myflair77/Skills 저장소에서 skills/workspace-organize, s
 - **예시 (Windows PowerShell — Antigravity 기준)**:
   ```powershell
   git clone https://github.com/myflair77/Skills.git
-  Copy-Item -Recurse .\Skills\skills\workspace-organize, .\Skills\skills\task-analysis, .\Skills\skills\task-execution, .\Skills\skills\task-archive "$env:USERPROFILE\.gemini\config\skills\"
+  $dest = "$env:USERPROFILE\.gemini\config\skills"
+  Copy-Item -Recurse .\Skills\skills\workspace-organize, `
+    .\Skills\skills\task-analysis, .\Skills\skills\task-execution, `
+    .\Skills\skills\task-archive $dest
   ```
   *(Claude Code는 대상 경로를 `"$env:USERPROFILE\.claude\skills\"`, Codex는 `"$env:USERPROFILE\.codex\skills\"`로 바꾸면 됩니다.)*
 
@@ -63,10 +77,14 @@ https://github.com/myflair77/Skills 저장소에서 skills/workspace-organize, s
 - **작업(Task)**: 그 업무를 구성하는 개별 공문·요청·과제 조각 (예: `261205 하반기 예산 집행 현황 조사`) → `/작업분석` · `/작업처리`로 수행하고 `/작업정리`로 해당 업무 폴더 **하단에 쌓아두는 개별 폴더**
 
 ```text
-0. /폴더정리 (workspace-organize) : PC·전임자 폴더 현황 스캔 → 업무 맞춤형 폴더 뼈대 설계·안전 이주 → 업무 체계 노트(업무체계.md) 생성 및 profile.yaml 연동
-1. /작업분석 (task-analysis)      : 작업 폴더·자료 파악, 기존 작업 연결, 실행 명세 도출, 작업 노트 생성
-2. /작업처리 (task-execution)     : 참고 파일 보호·서식 보존으로 문서 작성·검증, 작업 노트 갱신
-3. /작업정리 (task-archive)       : 완료된 작업 폴더를 아카이브 업무 폴더 하단으로 이동, 노트·역참조 링크 일괄 갱신
+0. /폴더정리 (workspace-organize)
+   PC·전임자 스캔 → 업무 뼈대 설계·이주 → 업무현황.md·profile 연동
+1. /작업분석 (task-analysis)
+   자료 파악·기존 작업 연결 → 실행 명세 도출 → 작업 노트 생성
+2. /작업처리 (task-execution)
+   참고 원본 보호·서식 보존 → 문서 작성·검증 → 작업 노트 갱신
+3. /작업정리 (task-archive)
+   완료 태스크 아카이브 이동 → 노트·역참조 경로 링크 일괄 갱신
 ```
 
 > **폴더 정리가 처음이거나 전임자 PC를 물려받으셨다면?**  
@@ -106,7 +124,7 @@ https://github.com/myflair77/Skills 저장소에서 skills/workspace-organize, s
 4. **프로젝트 & 채팅창 운영 팁 (업무 = 프로젝트 / 작업 = 채팅창)**
    - **프로젝트는 '업무'별, 채팅창은 '작업'별**: 각 업무 폴더마다 프로젝트를 만들고, 그 안에서 개별 작업마다 새 채팅창을 하나씩 열어 `/작업분석`·`/작업처리`를 진행합니다. (`폴더명 = 작업 노트명 = 채팅창 제목` 1:1 일치)
    - **`00. 전체관리(폴더·작업정리)` 프로젝트 활용**: 처음에는 업무 루트 전체(예: `D:\`)를 지정한 **`00. 전체관리(폴더·작업정리)`** 프로젝트에서 `/폴더정리`로 뼈대를 세우고, 이후에는 이 프로젝트를 그대로 **`/작업정리` 전용 프로젝트**로 재활용해 Inbox를 일괄 정리하세요.
-   - *(Antigravity 사용자는 코드 편집용 IDE보다 가볍고 빠른 **CLI 버전** 설치를 권장합니다. 자세한 프로젝트·채팅창 생성법은 [WORKFLOW_GUIDE.md](WORKFLOW_GUIDE.md) 참고)*
+   - *(Antigravity 사용자는 코드 편집용 IDE나 터미널용 CLI보다 가볍고 깔끔한 **`Antigravity 앱`(데스크톱 앱)** 설치를 권장합니다. 자세한 프로젝트·채팅창 생성법은 [WORKFLOW_GUIDE.md](WORKFLOW_GUIDE.md) 참고)*
 
 ---
 

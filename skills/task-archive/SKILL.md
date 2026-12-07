@@ -8,6 +8,9 @@ description: 사용자가 /작업정리, $task-archive, $작업정리 또는 Inb
 진행 중 태스크를 모아두는 Inbox 폴더(예: `00. Inbox(태스크)`)나 지정된 완료 태스크 폴더를 **적절한 아카이브 폴더로 안전하게 이동**하고, **연결된 작업 노트(`.md`) 내부의 모든 경로와 링크를 빠짐없이 동기화**한다.
 표시 이름과 한국어 호출명은 `작업정리`이다.
 
+> **단계별 진행 안내 및 상호작용 원칙 (필수)**
+> 정리 전 스캔 결과와 일괄 검토표를 먼저 설명해 사용자가 한눈에 확인하고 승인·조정할 수 있게 한다. **스캔(읽기 전용) → 일괄 검토표 승인 → 안전 이동 → 작업 노트·역참조 링크 갱신 → 잔존 경로 0건 검증**의 각 단계마다 진행 상황과 결과를 1~2줄로 안내하며 사용자와의 상호작용을 통해 진행한다.
+
 ## 1. 시작 전 설정 확인 (User Profile)
 
 1. `~/.config/task-skills/profile.yaml` (Windows: `%USERPROFILE%\.config\task-skills\profile.yaml`)을 읽어 `workspace.inbox_folder`, `workspace.archive_roots`, `note`, `custom_rules`를 확인한다.
@@ -65,6 +68,8 @@ description: 사용자가 /작업정리, $task-archive, $작업정리 또는 Inb
 3. **다른 작업 노트의 역참조(Cross-link) 탐지 및 갱신** *(central 모드)*
    - `<note.folder>` 안의 다른 `.md` 노트들 중 방금 이동한 이전 폴더 경로를 링크하고 있는 노트가 있는지 검색한다.
    - 발견되면 해당 노트 목록과 참조 위치를 보여주고, 사용자 확인을 받아(또는 사전 일괄 동의 시 바로) 함께 새 경로로 갱신한다.
+4. **`업무현황.md` 자동 동기화(필수 체크)**
+   - `profile.yaml`의 `note.work_system_note`가 등록되어 있으면 `references/note-protocol.md` 6번 규칙에 따라 아카이빙된 작업을 `<!-- AUTO:ACTIVE_TASKS_START -->` 표에서 빼고 **`<!-- AUTO:RECENT_DONE_START -->` 표 상단으로 이동(새 경로 반영, 최근 10건 유지)**한 뒤 `최종갱신일`을 갱신한다.
 
 ## 6. 이동 후 자동 검증 및 최종 보고
 
