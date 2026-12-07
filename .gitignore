@@ -12,6 +12,7 @@
 !/docs/images/
 /docs/images/*
 !/docs/images/*.jpg
+!/docs/images/*.png
 !/presets/
 /presets/*
 !/presets/public-admin.yaml
@@ -80,3 +81,15 @@
 !/skills/workspace-organize/references/safe-migration-protocol.md
 !/skills/workspace-organize/references/onboarding-and-profile.md
 !/skills/workspace-organize/references/work-system-note.md
+
+!/skills/work-status/
+/skills/work-status/*
+!/skills/work-status/SKILL.md
+!/skills/work-status/agents/
+!/skills/work-status/references/
+/skills/work-status/agents/*
+!/skills/work-status/agents/openai.yaml
+/skills/work-status/references/*
+!/skills/work-status/references/onboarding-and-profile.md
+!/skills/work-status/references/note-protocol.md
+!/skills/work-status/references/work-system-note.md
