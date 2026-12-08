@@ -1,4 +1,4 @@
 interface:
   display_name: "PDFtoMD"
   short_description: "원문 보존형 노트 변환, 본문 글자 수 분할, 문단주와 펼침 이미지 검수"
-  default_prompt: "$pdftomd 이 PDF의 목차와 시각자료를 조사하고, 본문 6,000자 기준의 분할안과 시범 변환을 준비해 줘."
+  default_prompt: "$pdftomd 이 PDF의 목차와 시각자료를 조사하고 작업 범위를 선택할 수 있게 해 줘."
