@@ -1,0 +1,4 @@
+interface:
+  display_name: "PDFtoMD 속성 점검"
+  short_description: "한 권 또는 여러 권의 기존 분할 노트 속성을 점검하고 판본별 수정안을 정리합니다."
+  default_prompt: "$pdftomd-audit 지정한 도서 폴더의 분할 노트 속성과 분류 예외를 점검해 줘."

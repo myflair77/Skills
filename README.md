@@ -8,6 +8,7 @@ Codex, Antigravity, Claude Code 등 AI 에이전트에서 사용하는 개인·�
 | 스킬 | 호출명 | 용도 |
 |---|---|---|
 | [pdftomd](skills/pdftomd) | `$pdftomd` | 원문 구조와 의미를 보존해 PDF를 주제별 Markdown·Obsidian 노트로 변환·검수 |
+| [pdftomd-audit](skills/pdftomd-audit) | `$pdftomd-audit` | 하나 또는 여러 도서 폴더의 분할 노트 속성·분류 예외 점검, 승인된 속성 수정과 보고서 작성 (pdftomd와 함께 설치) |
 | [workspace-organize](skills/workspace-organize) | `$workspace-organize` / `/폴더정리` | PC·전임자 폴더를 먼저 스캔해 업무 영역을 추론하고, 맞춤형 폴더 체계 설계·안전 이주 및 프로필 연동 |
 | [task-analysis](skills/task-analysis) | `$task-analysis` / `/작업분석` | 업무 폴더·자료를 분석해 근거 있는 우선순위별 할 일·실행 명세 정리 및 작업 노트 작성 |
 | [task-execution](skills/task-execution) | `$task-execution` / `/작업처리` | 참고 파일 보호·원본 서식 보존 원칙으로 확정된 업무를 실행·검증하고 작업 노트 갱신 |
@@ -25,7 +26,7 @@ Codex, Antigravity, Claude Code 등 AI 에이전트에서 사용하는 개인·�
 ### 1) Codex 채팅창
 ```text
 $skill-installer https://github.com/myflair77/Skills 저장소에서
-skills/pdftomd, skills/workspace-organize, skills/task-analysis,
+skills/pdftomd, skills/pdftomd-audit, skills/workspace-organize, skills/task-analysis,
 skills/task-execution, skills/task-archive 스킬을 모두 설치해 줘.
 ```
 *(특정 스킬만 설치하려면 원하는 경로만 지정하세요. 예: `https://github.com/myflair77/Skills/tree/main/skills/task-analysis`)*

@@ -106,3 +106,11 @@
 /skills/pdftomd/assets/*
 !/skills/pdftomd/assets/regression.pdf
 !/skills/pdftomd/scripts/resume_check.py
+!/skills/pdftomd-audit/
+/skills/pdftomd-audit/*
+!/skills/pdftomd-audit/SKILL.md
+!/skills/pdftomd-audit/agents/
+!/skills/pdftomd-audit/references/
+!/skills/pdftomd-audit/scripts/
+/skills/pdftomd-audit/scripts/*
+!/skills/pdftomd-audit/scripts/audit.py
