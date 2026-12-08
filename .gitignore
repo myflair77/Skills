@@ -1,5 +1,6 @@
 /*
 !/.gitignore
+!/.gitattributes
 !/README.md
 !/WORKFLOW_GUIDE.md
 !/WORKFLOW_GUIDE.pptx
@@ -93,3 +94,15 @@
 !/skills/work-status/references/onboarding-and-profile.md
 !/skills/work-status/references/note-protocol.md
 !/skills/work-status/references/work-system-note.md
+
+!/skills/pdftomd/references/visuals.md
+!/skills/pdftomd/references/work-record.md
+!/skills/pdftomd/references/regression.md
+!/skills/pdftomd/scripts/
+/skills/pdftomd/scripts/*
+!/skills/pdftomd/scripts/note_check.py
+!/skills/pdftomd/scripts/spread.py
+!/skills/pdftomd/assets/
+/skills/pdftomd/assets/*
+!/skills/pdftomd/assets/regression.pdf
+!/skills/pdftomd/scripts/resume_check.py
