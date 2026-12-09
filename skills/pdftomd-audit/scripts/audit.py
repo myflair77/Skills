@@ -220,6 +220,10 @@ def replace_fields(raw, changes):
             if "#" in old or k.start_mark.column or not re.fullmatch(r":\s*", gap):
                 raise ValueError(f"주석·복합 YAML 값 직접 검토: {k.value}")
         value = json.dumps(changes[k.value], ensure_ascii=False)
+        # An indentless YAML block sequence is valid, but its flow replacement
+        # must be indented beneath the key when it starts on a new line.
+        if isinstance(node, yaml.nodes.SequenceNode) and not node.flow_style and node.start_mark.column == 0:
+            value = "  " + value
         tail = old[len(old.rstrip()):]
         if not old and start and header[start-1] == ":":
             value = " " + value
