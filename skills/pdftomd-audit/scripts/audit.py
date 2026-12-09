@@ -78,7 +78,7 @@ def inside(book, path):
         not redirected(p) for p in [path, *path.parents] if p.is_relative_to(book) and p.exists())
 
 
-def scan_book(folder, names, fields, types, measure_text):
+def scan_book(folder, names, fields, types, measure_text, split_summary):
     warnings, notes, records = [], [], {}
     record = folder / ".pdftomd/work.json"
     if record.is_file() and inside(folder, record):
@@ -109,7 +109,9 @@ def scan_book(folder, names, fields, types, measure_text):
             values = {k: meta[k] for k in fields if k in meta}
             issues = [f"{k} 누락" for k in fields if k not in meta]
             issues += [f"{k} 값/형식 확인" for k in values if not valid(k, values[k], fields, types)]
-            chars = measure_text(raw.decode("utf-8-sig"))[0]
+            text = raw.decode("utf-8-sig")
+            issues.extend(split_summary(text)[1])
+            chars = measure_text(text)[0]
             target = max(1, (chars + 500) // 1000)
             margin = max(1, (target + 2) // 4)
             band = [max(1, target - margin), target + margin]
@@ -170,7 +172,8 @@ def scan(roots, rules):
     counter = RULES.parents[1] / "scripts/note_check.py"
     if not counter.is_file():
         counter = rules.resolve().parents[1] / "scripts/note_check.py"
-    measure_text = runpy.run_path(str(counter))["measure_text"]
+    helpers = runpy.run_path(str(counter))
+    measure_text, split_summary = helpers["measure_text"], helpers["split_summary"]
     books, warnings, visited = [], [], set()
     for root in roots:
         root = root.resolve()
@@ -186,7 +189,7 @@ def scan(roots, rules):
             has_record_folder = ".pdftomd" in dirs
             dirs[:] = sorted(d for d in dirs if not skipped(d) and not redirected(folder / d))
             if has_record_folder or any(NUMBERED.match(n) for n in files):
-                book = scan_book(folder, files, fields, types, measure_text)
+                book = scan_book(folder, files, fields, types, measure_text, split_summary)
                 if book:
                     books.append(book)
     books = finish_books(books)
