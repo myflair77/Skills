@@ -19,7 +19,6 @@ note:
   template_path: ""
   work_system_note: ""
   tag_limit: "3-5"
-  preferred_tags: []
 
 naming:
   folder_rule: "YYMMDD {제목}"
