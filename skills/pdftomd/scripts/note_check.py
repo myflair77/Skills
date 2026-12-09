@@ -21,8 +21,11 @@ def split_summary(text):
     while end < len(lines) and lines[end].startswith(">"):
         end += 1
     summary = " ".join(line[1:].strip() for line in lines[1:end]).strip()
+    items = [line.rstrip() for line in lines[1:end]]
     source = "".join(lines[end:])
     issues = []
+    if not 2 <= len(items) <= 4 or any(not line.startswith("> - ") or not line[4:].strip() for line in items):
+        issues.append("독서용 요약은 문장마다 하이픈 목록 한 항목으로 작성")
     if any(line.rstrip() == SUMMARY_TITLE for line in lines[end:]):
         issues.append("독서용 요약 중복 확인")
     if not 2 <= len(re.findall(r"[.!?。！？]+[’”」]*(?=\s|$)", summary)) <= 4:
