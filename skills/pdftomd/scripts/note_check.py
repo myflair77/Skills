@@ -7,8 +7,8 @@ import unicodedata
 from urllib.parse import unquote
 
 
-def inspect_note(path):
-    text = path.read_text("utf-8-sig")
+def measure_text(text):
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
     text = re.sub(r"\A---[ \t]*\n.*?\n---[ \t]*(?:\n|\Z)", "", text, flags=re.S)
     text = re.sub(r"(?:^|\n)(?:\*\*)?다음 지식 노트\s*:(?:\*\*)?[^\n]*\s*\Z", "", text)
     words, refs, defs, embeds = [], [], [], []
@@ -50,13 +50,18 @@ def inspect_note(path):
             parts[i] = part
         words.append("".join(parts))
     clean = " ".join(unicodedata.normalize("NFC", " ".join(words)).split())
+    return len(clean), refs, defs, embeds, fence
+
+
+def inspect_note(path):
+    count, refs, defs, embeds, fence = measure_text(path.read_text("utf-8-sig"))
     errors = [f"Missing definition: {x}" for x in sorted(set(refs) - set(defs))]
     errors += [f"Unreferenced definition: {x}" for x in sorted(set(defs) - set(refs))]
     errors += [f"Duplicate definition: {x}" for x, n in Counter(defs).items() if n > 1]
     errors += [f"Missing embed: {x}" for x in embeds if "://" not in x and not (path.parent / x).is_file()]
     if fence:
         errors.append("Unclosed code fence")
-    return len(clean), errors
+    return count, errors
 
 
 if __name__ == "__main__":

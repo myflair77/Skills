@@ -1,5 +1,6 @@
 """Read PDFtoMD metadata, apply reviewed changes and render audit reports."""
 import argparse
+import runpy
 from collections import defaultdict
 import hashlib
 import json
@@ -77,7 +78,7 @@ def inside(book, path):
         not redirected(p) for p in [path, *path.parents] if p.is_relative_to(book) and p.exists())
 
 
-def scan_book(folder, names, fields, types):
+def scan_book(folder, names, fields, types, measure_text):
     warnings, notes, records = [], [], {}
     record = folder / ".pdftomd/work.json"
     if record.is_file() and inside(folder, record):
@@ -108,7 +109,17 @@ def scan_book(folder, names, fields, types):
             values = {k: meta[k] for k in fields if k in meta}
             issues = [f"{k} 누락" for k in fields if k not in meta]
             issues += [f"{k} 값/형식 확인" for k in values if not valid(k, values[k], fields, types)]
+            chars = measure_text(raw.decode("utf-8-sig"))[0]
+            target = max(1, (chars + 500) // 1000)
+            margin = max(1, (target + 2) // 4)
+            band = [max(1, target - margin), target + margin]
+            if chars < 4000 and meta.get("노트유형") in ("서문", "안내", "맺음말"):
+                band = None
             tags = values.get("tags")
+            if "tags" in meta and next(reversed(meta)) != "tags":
+                issues.append("tags 위치: YAML 마지막으로 이동")
+            if band and isinstance(tags, list) and not band[0] <= len(tags) <= band[1]:
+                issues.append(f"태그 내용 검토 후보: {chars}자, {len(tags)}개, 참고 {band[0]}~{band[1]}개")
             if isinstance(tags, list) and len({str(v) for v in tags}) != len(tags):
                 issues.append("태그 중복")
             exc = records.get(p, {}).get("type_exception") or {}
@@ -122,7 +133,7 @@ def scan_book(folder, names, fields, types):
             if record.is_file() and p not in records:
                 issues.append("작업 기록에 없는 실제 노트")
             notes.append(dict(file=str(p.relative_to(folder)), sha256=digest(raw),
-                              values=values, issues=issues, exception=exception))
+                              body_chars=chars, tag_band=band, values=values, issues=issues, exception=exception))
         except (OSError, ValueError, yaml.YAMLError, TypeError) as exc:
             warnings.append(f"{p.name}: {exc}")
     if not (notes or warnings or record.is_file()):
@@ -156,6 +167,10 @@ def compare_edition(book, fields):
 
 def scan(roots, rules):
     fields, types = schema(rules)
+    counter = RULES.parents[1] / "scripts/note_check.py"
+    if not counter.is_file():
+        counter = rules.resolve().parents[1] / "scripts/note_check.py"
+    measure_text = runpy.run_path(str(counter))["measure_text"]
     books, warnings, visited = [], [], set()
     for root in roots:
         root = root.resolve()
@@ -171,7 +186,7 @@ def scan(roots, rules):
             has_record_folder = ".pdftomd" in dirs
             dirs[:] = sorted(d for d in dirs if not skipped(d) and not redirected(folder / d))
             if has_record_folder or any(NUMBERED.match(n) for n in files):
-                book = scan_book(folder, files, fields, types)
+                book = scan_book(folder, files, fields, types, measure_text)
                 if book:
                     books.append(book)
     books = finish_books(books)
@@ -183,7 +198,8 @@ def scan(roots, rules):
 
 def replace_fields(raw, changes):
     text, head, meta, pairs = parse(raw)
-    if all(k in meta and type(meta[k]) is type(v) and meta[k] == v for k,v in changes.items()):
+    move_tags = "tags" in changes and "tags" in meta and next(reversed(meta)) != "tags"
+    if not move_tags and all(k in meta and type(meta[k]) is type(v) and meta[k] == v for k,v in changes.items()):
         return raw
     newline = "\r\n" if "\r\n" in text else "\n"
     header = head[1] if head else ""
@@ -212,6 +228,20 @@ def replace_fields(raw, changes):
         header = header[:start] + value + header[end:]
     for key in changes.keys() - meta.keys():
         header += key + ": " + json.dumps(changes[key], ensure_ascii=False) + newline
+    # Keep the tags entry after existing custom keys and newly approved fields.
+    tree = yaml.compose(header, Loader=yaml.SafeLoader)
+    keys = [k for k, _ in tree.value]
+    for idx, key in enumerate(keys[:-1]):
+        if key.value == "tags":
+            if tree.flow_style or any(k.start_mark.column for k in keys):
+                raise ValueError("복합 YAML 순서는 직접 검토")
+            start = key.start_mark.index
+            end = keys[idx + 1].start_mark.index
+            block = header[start:end]
+            if any(line.lstrip().startswith("#") for line in block.splitlines()):
+                raise ValueError("태그 주변 주석의 소속 직접 검토")
+            header = header[:start] + header[end:] + block
+            break
     result = (BOM if raw.startswith(BOM) else b"") + (
         "---" + newline + header + "---" + newline + body).encode("utf-8")
     after, h, parsed, _ = parse(result)
