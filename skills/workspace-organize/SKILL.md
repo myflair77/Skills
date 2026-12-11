@@ -26,6 +26,8 @@ description: 사용자가 /업무정리, $workspace-organize, $업무정리 또�
 
 ---
 
+스킬을 수정·업데이트할 때와 실행 시 설치본 변경을 확인할 때는 `references/onboarding-and-profile.md`의 **업무 문서의 날짜 파일명과 스킬 변경 반영** 절을 따른다. 다섯 스킬 중 하나라도 바뀌면 업무일지 폴더의 `업무·작업 Skill 현황(YYMMDD).md`를 함께 갱신한다.
+
 ## 0단계: 기존 진행 상태(체크포인트) 및 업데이트 요청 확인
 
 - 사용자가 `"스킬 업데이트해 줘"` 또는 `"작업 스킬 설정 수정"`을 요청한 경우 `references/onboarding-and-profile.md`를 읽고 **안전 업데이트 절차**(개인 `profile.yaml` 보존 후 최신 지침만 교체) 또는 설정 수정을 수행한다.
@@ -106,10 +108,10 @@ description: 사용자가 /업무정리, $workspace-organize, $업무정리 또�
 
 ## 5단계: 업무 체계 노트 생성 · 3종 스킬 연동 및 보고
 
-1. **`업무현황.md` 생성·갱신**: **`references/work-system-note.md`를 읽고** 확정된 업무 영역·1~2단계 폴더 지도·월별 연간 캘린더·필수 시스템·협업처·운영 규칙·인수인계 메모와 자동 갱신 마커(`<!-- AUTO:... -->`)를 담은 `업무현황.md`를 생성(또는 기존 사용자 메모를 보존하며 갱신)한다. 개별 작업의 상태 행은 작업분석·작업처리·작업정리가 맡는다. 기존 현황표와 구형 문서의 사용자 메모를 보존한다. 이 노트는 평소에는 내 PC 업무 지도·실시간 현황판으로, 인사이동 시에는 후임자 인수인계서로 활용한다.
+1. **`업무현황(YYMMDD).md` 생성·갱신**: **`references/work-system-note.md`를 읽고** 확정된 업무 영역·1~2단계 폴더 지도·월별 연간 캘린더·필수 시스템·협업처·운영 규칙·인수인계 메모와 자동 갱신 마커(`<!-- AUTO:... -->`)를 담은 `업무현황(YYMMDD).md`를 생성(또는 기존 사용자 메모를 보존하며 갱신)한다. 개별 작업의 상태 행은 작업분석·작업처리·작업정리가 맡는다. 기존 현황표와 구형 문서의 사용자 메모를 보존한다. 이 노트는 평소에는 내 PC 업무 지도·실시간 현황판으로, 인사이동 시에는 후임자 인수인계서로 활용한다.
 2. **이동 후 일지 링크**. 작업 폴더마다 `.task-skills-profile.yaml`에 명시된 키를 PC 공통값에 우선 적용한다. 이동 전후 매핑과 `references/safe-migration-protocol.md` 7절에 따라 중앙·작업 폴더별 일지의 링크 갱신을 제안한다. 미작성 작업은 일지 누락으로 집계하지 않는다.
-3. **`profile.yaml` 자동 연동**: 사용자가 원하면 `references/onboarding-and-profile.md` 규격에 맞춰 `~/.config/task-skills/profile.yaml`의 `workspace.inbox_folder`, `workspace.archive_roots`, 그리고 `note.work_system_note`(`업무현황.md` 절대 경로)를 자동 반영해, 이후 3종 작업 스킬이 주요 현황 표를 자동 동기화하도록 연결한다.
+3. **`profile.yaml` 자동 연동**: 사용자가 원하면 `references/onboarding-and-profile.md` 규격에 맞춰 `~/.config/task-skills/profile.yaml`의 `workspace.inbox_folder`, `workspace.archive_roots`, 그리고 `note.work_system_note`(`업무현황(YYMMDD).md` 절대 경로)를 자동 반영해, 이후 3종 작업 스킬이 주요 현황 표를 자동 동기화하도록 연결한다.
 4. **최종(또는 중간) 보고 및 다음 이어가기 안내**:
    - 이번 세션에서 생성·정리된 폴더 체계와 이동 결과(성공/보류/실패 건수), `folder-plan-draft.md`의 최신 체크포인트 상태
-   - 생성·갱신된 **`업무현황.md`** 및 이동 매핑 로그(`folder-migration-log-YYMMDD.md`) 절대 경로 링크
+   - 생성·갱신된 **`업무현황(YYMMDD).md`** 및 이동 매핑 로그(`folder-migration-log-YYMMDD.md`) 절대 경로 링크
    - 남은 미정리 영역이나 `98. 정리대기` 검토 항목이 있으면 다음 세션에서 이어서 진행할 수 있음을 안내하고, 완료된 영역은 `profile.yaml`에 반영해 `/작업분석` → `/작업처리` → `/작업정리`로 바로 활용할 수 있게 연결한다.

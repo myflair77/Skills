@@ -13,7 +13,7 @@ Codex, Antigravity, Claude Code 등 AI 에이전트에서 사용하는 개인·�
 | [task-analysis](skills/task-analysis) | `$task-analysis` / `/작업분석` | 업무 폴더·자료를 분석해 근거 있는 우선순위별 할 일·실행 명세 정리 및 작업 노트 작성 |
 | [task-execution](skills/task-execution) | `$task-execution` / `/작업처리` | 참고 파일 보호·원본 서식 보존 원칙으로 확정된 업무를 실행·검증하고 작업 노트 갱신 |
 | [task-archive](skills/task-archive) | `$task-archive` / `/작업정리` | Inbox의 완료된 태스크 폴더를 적절한 아카이브 위치로 추천·이동하고 작업 노트의 모든 경로 링크 일괄 갱신 |
-| [work-status](skills/work-status) *(보조)* | `$work-status` / `/업무현황` | *(선택·보조)* 작업 노트·Inbox·업무 폴더를 전체 점검해 `업무현황.md`를 현행화하고 마감 브리핑·인수인계 보강 제안 |
+| [work-status](skills/work-status) *(보조)* | `$work-status` / `/업무현황` | *(선택·보조)* 작업 노트·Inbox·업무 폴더를 전체 점검해 `업무현황(YYMMDD).md`를 현행화하고 마감 브리핑·인수인계 보강 제안 |
 
 ---
 
@@ -79,7 +79,7 @@ skills/task-execution, skills/task-archive 네 폴더를
 
 ```text
 0. /업무정리 (workspace-organize)
-   PC·전임자 스캔 → 업무 뼈대 설계·이주 → 업무현황.md·profile 연동
+   PC·전임자 스캔 → 업무 뼈대 설계·이주 → 업무현황(YYMMDD).md·profile 연동
 1. /작업분석 (task-analysis)
    자료 파악·기존 작업 연결 → 실행 명세 도출 → 작업 노트 생성
 2. /작업처리 (task-execution)

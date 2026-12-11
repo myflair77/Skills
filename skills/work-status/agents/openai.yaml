@@ -1,4 +1,4 @@
 interface:
   display_name: "업무현황"
-  short_description: "작업 노트와 Inbox·업무 폴더를 전체 점검해 업무현황.md를 현행화하고 마감 브리핑·인수인계 보강을 제안하는 보조 스킬"
-  default_prompt: "$work-status 작업 노트와 Inbox, 업무 폴더를 전체 점검해서 업무현황.md의 누락·불일치를 현행화하고 이번 주 마감 브리핑과 인수인계 보강 항목을 정리해줘."
+  short_description: "작업 노트와 Inbox·업무 폴더를 전체 점검해 업무현황(YYMMDD).md를 현행화하고 마감 브리핑·인수인계 보강을 제안하는 보조 스킬"
+  default_prompt: "$work-status 작업 노트와 Inbox, 업무 폴더를 전체 점검해서 업무현황(YYMMDD).md의 누락·불일치를 현행화하고 이번 주 마감 브리핑과 인수인계 보강 항목을 정리해줘."
