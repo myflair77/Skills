@@ -14,7 +14,7 @@ description: 사용자가 /업무현황, $work-status, $업무현황 또는 업�
 
 ---
 
-스킬을 수정·업데이트할 때와 실행 시 설치본 변경을 확인할 때는 `references/onboarding-and-profile.md`의 **업무 문서의 날짜 파일명과 스킬 변경 반영** 절을 따른다. 다섯 스킬 중 하나라도 바뀌면 업무일지 폴더의 `업무·작업 Skill 현황(YYMMDD).md`를 함께 갱신한다.
+스킬을 수정·업데이트할 때와 실행 시 설치본 변경을 확인할 때는 `references/onboarding-and-profile.md`의 **업무 문서의 날짜 파일명과 스킬 변경 반영** 절을 따른다. 다섯 스킬 중 하나라도 바뀌면 업무현황판과 같은 폴더의 `업무·작업 Skill 현황(YYMMDD).md`를 함께 갱신한다.
 
 ## 1. 시작 전 설정 확인 (User Profile)
 
