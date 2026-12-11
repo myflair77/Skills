@@ -13,7 +13,7 @@ description: 사용자가 /작업분석, $task-analysis, $작업분석 또는 �
 
 ## 1. 시작 전 설정 확인 (User Profile)
 
-1. 아래 순서로 개인 설정 파일을 확인한다.
+1. PC 공통 설정을 바탕으로 작업 폴더별 예외에 명시된 항목만 우선 적용한다.
    - 1순위(작업 폴더별 예외): `<작업폴더>\.task-skills-profile.yaml`
    - 2순위(PC 공통 설정): `~/.config/task-skills/profile.yaml` (Windows: `%USERPROFILE%\.config\task-skills\profile.yaml`)
 2. 설정 파일이 **있으면** 읽어 `note`, `workspace`, `naming`, `channels`, `recipient_format`, `agent_behavior`, `custom_rules`를 적용하고 즉시 분석을 시작한다.
@@ -63,7 +63,7 @@ description: 사용자가 /작업분석, $task-analysis, $작업분석 또는 �
 ## 5. 작업 노트 · `업무현황.md` 기록과 채팅 이름 변경
 
 - `profile.yaml`의 `note.mode`가 `none`이 아니고 사용자가 저장하지 말라고 하지 않았다면, **`references/note-protocol.md`를 읽고** 공통 7개 섹션과 MangoMD 시각화 기준에 따라 작업 노트를 생성·갱신한다. (같은 업무는 `task-execution`, `task-archive`와 하나의 노트를 공유한다.)
-- **`업무현황.md` 자동 동기화(필수 체크)**: `profile.yaml`의 `note.work_system_note`가 등록되어 있으면 `references/note-protocol.md` 6번 규칙에 따라 **`<!-- AUTO:ACTIVE_TASKS_START -->` 영역에 이 작업 1행을 추가·갱신**하고 `최종갱신일`을 맞춘다. 새로운 정기 업무·시스템·주의사항이 발견되면 보고 끝에 추가 여부를 1줄 제안한다.
+- 일지를 저장하고 연결된 `업무현황.md`가 있으면 `references/note-protocol.md` 6절에 따라 해당 작업을 진행 중 표에 추가·갱신하고 `최종갱신일`을 맞춘다. 구형 문서에도 같은 절의 표 식별 규칙을 적용한다. 새로운 정기 업무·시스템·주의사항이 발견되면 보고 끝에 추가 여부를 1줄 제안한다.
 - `agent_behavior.rename_chat_on_folder`가 `true`이고 작업 폴더 경로가 확인되었으며, **현재 실행 환경이 채팅 제목 변경 도구(예: `set_thread_title`)를 지원하는 경우**에만 현재 채팅 제목을 지정 경로의 마지막 폴더명과 동일하게 변경한다. 도구를 지원하지 않는 환경에서는 오류로 취급하지 않고 조용히 생략한다.
 
 ## 6. 채팅 최종 보고

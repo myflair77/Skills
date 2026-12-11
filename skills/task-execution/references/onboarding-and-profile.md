@@ -12,7 +12,15 @@
    - Windows: `%USERPROFILE%\.config\task-skills\profile.yaml` (예: `C:\Users\<사용자>\.config\task-skills\profile.yaml`)
    - macOS / Linux: `~/.config/task-skills/profile.yaml`
 
-작업 폴더별 예외 파일이 있으면 공통 설정 위에 해당 항목만 덮어써서 해석한다.
+작업별로 PC 공통값을 먼저 읽고, 그 작업 폴더의 예외 파일에 명시된 키만 우선 적용한다. 예를 들어 `note.mode`만 지정한 작업은 공통 `note.work_system_note` 경로를 그대로 쓴다. 여러 작업을 다루면 매 작업마다 공통값에서 다시 시작한다. PC 전체 폴더 설계와 공통 설정 저장은 PC 프로필을 대상으로 한다.
+
+일지 탐색과 링크 점검에는 각 작업에 적용되는 저장 방식을 사용한다.
+
+| `note.mode` | 일지를 찾는 위치 |
+|---|---|
+| `central` | `note.folder`의 연결된 일지. 경로가 비어 있으면 `<작업폴더>\업무일지` |
+| `per-task` | `<작업폴더>\<note.per_task_filename>`. 기본은 `작업노트.md`, `{폴더명}.md`는 실제 폴더명으로 해석 |
+| `none` | 해당 작업의 일지 작성·탐색·누락 집계를 생략 |
 
 ---
 
