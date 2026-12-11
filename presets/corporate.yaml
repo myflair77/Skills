@@ -17,14 +17,16 @@ note:
   viewer: "mangomd"                  # obsidian | mangomd | markdown (Windows 로컬 뷰어로 MangoMD 추천)
   folder: ""                         # central 모드일 때 작업 노트 폴더 절대 경로 (비워두면 <작업폴더>/업무일지)
   per_task_filename: "작업노트.md"    # per-task 모드일 때 파일명 ("{폴더명}.md" 지정 가능)
-  template_path: ""                  # 사용자 YAML 템플릿 경로 (비워두면 기본 YAML + 5개 섹션 사용)
+  template_path: ""                  # 사용자 YAML 템플릿 경로 (비워두면 기본 YAML + 7개 섹션 사용)
   work_system_note: ""               # 업무체계.md 경로 (설정 시 작업 3종 스킬이 주요 현황 표를 자동 갱신)
   tag_limit: "3-5"                   # 권장 3~5개 (검색 정밀도·가독성 유지용, 원하는 범위로 자유 수정)
   sections:
-    - "업무 요약"
+    - "작업 요약"
+    - "관련 작업과 맥락"
+    - "핵심 내용과 판단 근거"
     - "할 일과 확인 사항"
-    - "확정 사항과 근거"
-    - "산출물과 참고 자료"
+    - "산출물"
+    - "참고 자료"
     - "처리 이력"
 
 naming:
