@@ -9,7 +9,7 @@ $src = Join-Path $root "skills\task-analysis\references"
 $targets = @(
     @{ Dest = "skills\task-execution\references"; Files = @("onboarding-and-profile.md", "note-protocol.md", "doc-and-naming-rules.md") },
     @{ Dest = "skills\task-archive\references";   Files = @("onboarding-and-profile.md", "note-protocol.md") },
-    @{ Dest = "skills\workspace-organize\references"; Files = @("onboarding-and-profile.md") },
+    @{ Dest = "skills\workspace-organize\references"; Files = @("onboarding-and-profile.md", "note-protocol.md") },
     @{ Dest = "skills\work-status\references";    Files = @("onboarding-and-profile.md", "note-protocol.md") }
 )
 

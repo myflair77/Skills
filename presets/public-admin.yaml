@@ -6,11 +6,11 @@ version: 1
 user:
   org_name: ""                       # 예: "OO시청" 또는 "OO기관"
   team_short_name: ""                # 예: "기획과" (미지정 시 파일명에서 괄호와 약칭 생략)
-  role_context: "공공기관 행정·사업·예산 관리"
+  role_context: "공공기관 행정 업무"
 
 workspace:
-  inbox_folder: ""                   # 예: "D:\\00. Inbox(태스크)" (진행 중인 태스크를 한곳에 모아볼 때 지정)
-  archive_roots: []                  # 예: ["D:\\01. 사업관리", "D:\\02. 예산", "D:\\03. 일반행정"]
+  inbox_folder: ""                   # 예: "D:\\Example\\Inbox" (진행 중인 태스크를 한곳에 모아볼 때 지정)
+  archive_roots: []                  # 예: ["D:\\01. 사업관리", "D:\\02. 운영", "D:\\03. 일반행정"]
 
 note:
   mode: "central"                    # central(한 폴더에 모으기) | per-task(태스크 폴더 내 저장) | none(저장 안 함)
@@ -35,19 +35,14 @@ naming:
   save_in_same_folder: true                              # 수정본을 원본 파일과 같은 폴더에 저장
 
 channels:
-  # 소속 기관 환경에 맞게 자유롭게 가감하세요 (아래는 경기도 공공행정 예시)
+  # 기관 고유의 채널명과 별칭은 개인 프로필에 추가하세요.
   allowed:
     - "공문"
-    - "온메일"
-    - "코리아메일"
     - "행정메일"
-    - "경기넷메일"
     - "메신저"
     - "구두"
-    - "의정자료전자유통시스템"
   aliases:
     전화: "구두"
-    경기메신저: "메신저"
     일반메신저: "메신저"
 
 recipient_format: "{기관명} {부서명}({담당자})"
@@ -56,6 +51,4 @@ agent_behavior:
   rename_chat_on_folder: true        # 에이전트가 채팅 이름 변경 도구를 지원할 때만 수행
   confirm_before_computer_use: true  # 화면 조작(Computer Use) 시작 전 반드시 사용자 동의 요청
 
-custom_rules:
-  - "예산·사업비 자료에서는 전체 내시액과 증감액, 국비·도비·시군비 등 재원 구분을 명확히 표시한다."
-  - "이전 요구안·계수조정안·작성본을 확정 예산·승인본·제출본으로 단정하지 않는다."
+custom_rules: []  # 담당 업무별 검토 기준은 개인 프로필에 작성하세요.

@@ -9,7 +9,7 @@ user:
   role_context: "일반 기업·팀 프로젝트 및 협업 업무"
 
 workspace:
-  inbox_folder: ""                   # 예: "D:\\00. Inbox(태스크)" (진행 중인 태스크를 한곳에 모아볼 때 지정)
+  inbox_folder: ""                   # 예: "D:\\Example\\Inbox" (진행 중인 태스크를 한곳에 모아볼 때 지정)
   archive_roots: []                  # 예: ["D:\\01. 프로젝트", "D:\\02. 운영", "D:\\03. 보고자료"]
 
 note:
