@@ -97,10 +97,19 @@ description: 사용자가 /온나라접수규칙, /onnara-receipt-rules, $온나
    - 사용자가 `기타 형식`(`html`, `docx`, `pdf` 등)을 지정한 경우 `routing_rules.md` 내용을 기준으로 해당 형식으로 변환·저장한다.
 4. 변경 요약(분석 기간, 총 건수, **담당자 전환·이관 감지 건**, **동일 제목·발신처 분기 사례**, 원칙-실제 불일치, 업무별 대직 변경점, 백테스트 적중률, 열람용 사본 업데이트 경로)을 사용자에게 보고한다.
 
-## 전역 스킬 다중 에이전트 동기화 규칙 (스킬 수정 시 필수)
+## 스킬 수정 시 공통·부서고유 분리 및 다중 에이전트 동기화 규칙 (필수)
 
-- Antigravity · Codex · Claude Code 중 어느 에이전트에서든 이 스킬의 공통 파일(`SKILL.md`, `scripts/*`, `references/*.template.md`)을 수정·추가한 경우, **PC에 존재하는 나머지 에이전트의 전역 스킬 폴더에도 동일한 변경을 즉시 동기화**한다:
-  - Antigravity: `~/.gemini/config/skills/onnara-receipt-rules/`
-  - Codex: `~/.codex/skills/onnara-receipt-rules/`
-  - Claude Code: `~/.claude/skills/onnara-receipt-rules/`
-- **부서·개인 고유 정보 분리:** `%USERPROFILE%\.config\onnara-receipt\`의 로컬 파일(`routing_rules.md`, `today_absences.json`, `settings.json`, `receipt_log.csv`)은 모든 에이전트가 공통 참조하므로 복사하지 않으며, 스킬 폴더나 Git 저장소에는 특정 부서명·지역명·직원명을 하드코딩하지 않는다.
+앞으로 이 스킬에 규칙·로직을 추가하거나 수정할 때는 **반드시 먼저 공통 내용인지, 부서 고유 내용인지 판별해 저장 위치를 분리**한다.
+
+1. **공통 내용 (스킬 폴더 · Git 저장소 반영):**
+   - 대상: 온나라 UI 동작, 본문/관련문서번호 추출, 문서등록대장 역추적, 일괄접수 절차·안전장치, 통계/문서 파싱 등 **어느 기관·부서에서도 공통으로 쓸 수 있는 기능과 절차**.
+   - 원칙: 특정 부서명·기관명·지역명·직원명·내부 IP를 절대 하드코딩하지 않고, 탭 제목·설정 파일에서 자동 감지하거나 매개변수화한다.
+   - 다중 에이전트 동기화: Antigravity · Codex · Claude Code 중 어느 에이전트에서 수정하든, PC에 존재하는 나머지 전역 스킬 폴더에도 즉시 동일하게 동기화한다:
+     - Antigravity: `~/.gemini/config/skills/onnara-receipt-rules/`
+     - Codex: `~/.codex/skills/onnara-receipt-rules/`
+     - Claude Code: `~/.claude/skills/onnara-receipt-rules/`
+2. **부서 고유 내용 (로컬 전용, 스킬 폴더·Git 반영 금지):**
+   - 대상: 특정 발신처/키워드별 담당자 매핑, 수동 추가 예외 규칙, 당일 부재자·대직자 지정, 열람용 사본 경로 등 **특정 부서에만 해당하는 데이터**.
+   - 저장 위치: `%USERPROFILE%\.config\onnara-receipt\` (`routing_rules.md`, `today_absences.json`, `settings.json`, `receipt_log.csv`)에만 저장하며, 모든 에이전트가 이 경로를 공통 참조한다.
+3. **혼합 요청 처리:**
+   - 한 요청에 공통 로직과 부서 고유 사례가 함께 포함된 경우, **① 일반화된 절차·스크립트만 공통 스킬에 반영**하고 **② 특정 부서·담당자 매핑은 로컬 `routing_rules.md`에만 분리 저장**한다.
