@@ -23,11 +23,16 @@ description: 사용자가 /온나라접수분류, /onnara-receipt-classify, $온
   ```
 - 스크립트가 자동으로 브라우저 제어권을 반환(`task.finish({ keep: [] })`)한다.
 
-### 2단계: 최신 배정 규칙 읽기 (로컬 개인 설정 우선)
-- 아래 순서로 규칙 파일을 읽는다:
-  1. **1순위 (PC 로컬 개인·부서 규칙):** `%USERPROFILE%\.config\onnara-receipt\routing_rules.md`
-  2. **2순위 (폴백):** `<global_skills_dir>/onnara-receipt-rules/references/routing_rules.md`
-- 규칙 파일이 없다면 먼저 `/온나라접수규칙` (`onnara-receipt-rules`)을 실행해 규칙을 생성하도록 안내한다.
+### 2단계: 최신 배정 규칙 · 당일 부재자 · 설정 파일 읽기
+- 아래 로컬 파일을 순서대로 확인한다:
+  1. **배정 규칙 (1순위):** `%USERPROFILE%\.config\onnara-receipt\routing_rules.md` *(없으면 `<global_skills_dir>/onnara-receipt-rules/references/routing_rules.md`, 둘 다 없으면 `/온나라접수규칙` 먼저 안내)*
+  2. **당일 부재자 메모리 (선택):** `%USERPROFILE%\.config\onnara-receipt\today_absences.json`
+     - `date`가 **오늘 날짜(`YYYY-MM-DD`)와 일치하면** 등록된 부재자를 자동 적용하고 결과 상단에 `"오늘 등록된 부재자: ..."`를 표시한다.
+     - 날짜가 다르면 만료된 기록으로 간주해 무시한다.
+     - 이번 대화에서 사용자가 새로 부재자(연가·출장·교육 등)를 알려주면 `today_absences.json`에 오늘 날짜로 저장·갱신해 같은 날 재호출 시 자동으로 쓰이게 한다.
+  3. **현행화 주기·정기인사 설정 (선택):** `%USERPROFILE%\.config\onnara-receipt\settings.json`
+     - `sync_cycle_months`(예: `3`)와 `regular_transfer_months`(예: `[1, 7]`)를 `routing_rules.md`의 `최종 현행화 기준` 날짜와 비교한다.
+     - 주기가 지났거나 정기인사 월인데 이번 달 현행화 이력이 없으면, 분류표 하단에 `"규칙 현행화(/온나라접수규칙) 권장 시점입니다."`라고 1줄 안내한다.
 
 ### 3단계: 우선순위 규칙 적용 및 업무별 대직자 매칭
 1. **최우선 (`수동 추가(신규·예외 업무) 규칙`):** `routing_rules.md` 하단에 사용자가 즉시 학습시켜 둔 수동 규칙이 있으면 가장 먼저 적용한다.

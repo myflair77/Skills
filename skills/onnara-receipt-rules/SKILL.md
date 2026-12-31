@@ -9,9 +9,9 @@ description: 사용자가 /온나라접수규칙, /onnara-receipt-rules, $온나
 
 > **개인정보·부서정보 분리 원칙**: 실제 부서명·담당자명·발신기관 매핑은 스킬 폴더가 아닌 **PC 로컬 전용 경로**(`%USERPROFILE%\.config\onnara-receipt\routing_rules.md`)에만 저장한다. 양식 참고용 템플릿은 [routing_rules.template.md](./references/routing_rules.template.md)를 사용한다.
 
-## 1단계: 입력값 확인 (미입력 시 필수 안내)
+## 1단계: 입력값 및 개인 설정 확인 (미입력 시 선택형 안내)
 
-사용자가 `/온나라접수규칙` 또는 `/onnara-receipt-rules`만 입력하고 **별도 내용을 지정하지 않았다면**, 바로 브라우저나 파일을 실행하지 말고 아래 안내를 먼저 출력해 확인을 받는다.
+사용자가 `/온나라접수규칙` 또는 `/onnara-receipt-rules`만 입력하고 **별도 내용을 지정하지 않았다면**, 바로 브라우저나 파일을 실행하지 말고 아래 안내를 먼저 출력해 선택·피드백을 받는다.
 
 > **온나라 접수 규칙 현행화를 위해 아래 내용을 알려주세요:**
 > 1. **온나라 분석 기간** *(기본값: 과거 1년 / 최근 12개월)*
@@ -21,7 +21,25 @@ description: 사용자가 /온나라접수규칙, /onnara-receipt-rules, $온나
 > 3. **수동 반영할 특이사항 · 업무별 대직 관행** *(선택)*
 >    - 예: 최근 인사이동, 특정 업무에 대한 팀 내 비공식 대직자 관행 등
 >
+> **(%USERPROFILE%\.config\onnara-receipt\settings.json 미설정 또는 변경 희망 시 추가 선택)**
+> 4. **현행화 알림 주기 (선택형):** `1개월` / `3개월 (권장)` / `6개월` / `직접 입력` / `알림 끄기`
+> 5. **정기인사 시기 알림 (선택형):** `1월·7월 (권장)` / `2월·8월` / `매년 1월` / `직접 입력(월)` / `사용 안 함`
+> 6. **별도 열람용 규칙 파일 저장 위치·형식 (선택):** 예: `"D:\업무\온나라_접수규칙.xlsx"` (`md` / `xlsx` / `hwpx` 지원 — 갱신 때마다 자동 업데이트)
+>
 > *(예시: `/온나라접수규칙 과거 1년, "D:\...\업무분장표.hwpx"` 또는 `"기본값으로 진행"`)*
+
+- 사용자가 알림 주기 · 정기인사 시기 · 열람용 파일 경로/형식을 결정해 주면 `%USERPROFILE%\.config\onnara-receipt\settings.json`에 저장한다:
+  ```json
+  {
+    "sync_cycle_months": 3,
+    "regular_transfer_months": [1, 7],
+    "export_copy": {
+      "enabled": true,
+      "path": "D:\\업무\\온나라_접수규칙.xlsx",
+      "format": "xlsx"
+    }
+  }
+  ```
 
 ## 2단계: 공식 업무분장표 파싱 (경로 지정 시)
 - `.hwpx` 파일이면 [parse_hwpx.py](./scripts/parse_hwpx.py)를 실행해 텍스트와 표를 추출한다:
@@ -61,10 +79,14 @@ description: 사용자가 /온나라접수규칙, /onnara-receipt-rules, $온나
   6. **공식 업무분장 vs 실제 이력 불일치 구간**
   7. **업무별 실무 대직자(부) 후보** (각 도메인 #2/#3 접수자 추출)
 
-## 5단계: 로컬 규칙 파일 백업 및 갱신
+## 5단계: 로컬 규칙 파일 백업 · 갱신 및 열람용 사본 업데이트
 1. 기존 `%USERPROFILE%\.config\onnara-receipt\routing_rules.md`가 있으면 `routing_rules.prev.md`로 백업한다.
 2. [routing_rules.template.md](./references/routing_rules.template.md) 구조에 맞춰 분석 결과와 사용자 수동 반영 사항(업무별 대직 관행 포함)을 반영해 `%USERPROFILE%\.config\onnara-receipt\routing_rules.md`를 갱신한다.
    - **`시계열 담당자 전환(업무 이관) 이력`** 섹션에 `"유형/키워드·발신처 | 과거(A) → 전환월(YYYY-MM) → 현재(B)"`를 기록한다.
    - **`동일 제목 · 발신처(부서)별 분기 규칙`** 섹션에 같은 제목이라도 발신처에 따라 접수자가 갈리는 사례를 기록한다.
    - **`수동 추가(신규·예외 업무) 규칙` 섹션 보존·병합(필수):** 기존 `routing_rules.md`에 사용자가 즉시 학습시켜 둔 수동 규칙이 있으면 **삭제하지 않고 그대로 보존·병합**한다(이미 통계 규칙으로 충분히 흡수된 항목만 사용자에게 정리 여부를 제안).
-3. 변경 요약(분석 기간, 총 건수, **담당자 전환·이관 감지 건**, **동일 제목·발신처 분기 사례**, 원칙-실제 불일치, 업무별 대직 변경점, 백테스트 적중률)을 사용자에게 보고한다.
+3. **열람용 사본 자동 업데이트 (설정된 경우):** `settings.json`에 `export_copy.enabled: true` 및 `path`가 지정되어 있으면 [export_rules_view.py](./scripts/export_rules_view.py)를 실행해 사용자가 별도로 열어볼 파일(`md` / `xlsx` / `hwpx`)도 함께 갱신한다:
+   ```powershell
+   python "<global_skills_dir>\onnara-receipt-rules\scripts\export_rules_view.py" "%USERPROFILE%\.config\onnara-receipt\routing_rules.md" "<export_copy.path>" --format <md|xlsx|hwpx>
+   ```
+4. 변경 요약(분석 기간, 총 건수, **담당자 전환·이관 감지 건**, **동일 제목·발신처 분기 사례**, 원칙-실제 불일치, 업무별 대직 변경점, 백테스트 적중률, 열람용 사본 업데이트 경로)을 사용자에게 보고한다.

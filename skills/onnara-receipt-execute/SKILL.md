@@ -20,13 +20,14 @@ description: 사용자가 /온나라접수실행, /onnara-receipt-execute, $온�
 
 ### 1단계: 실행할 `batches` JSON 확정
 - 대화에서 사용자가 최종 승인한 내용대로 묶음을 구성한다(제외 건·이송 보류 건 제외, 연가자 업무별 대직자 반영).
-- 형식:
+- 로그 추적을 위해 대직 건은 `originalAssignee`, `substitute: true`, `note`를 함께 적는다:
   ```js
   const batches = [
-    { assignee: "담당자A", docnos: ["문서번호-1", "문서번호-2"] },
+    { assignee: "대직자A", originalAssignee: "담당자A", substitute: true, note: "연가 대직", docnos: ["문서번호-1", "문서번호-2"] },
     { assignee: "담당자B", docnos: ["문서번호-3"] },
   ];
   ```
+- 실행 중 새로 언급된 오늘 부재자는 `%USERPROFILE%\.config\onnara-receipt\today_absences.json`에 저장·갱신할 수 있다.
 
 ### 2단계: 실행 스크립트 작성 및 실행
 - 현재 대화의 `scratch` 폴더에 임시 러너 `.mjs` 파일을 만들어 공용 스크립트 `batch_receive.mjs`를 호출한다(`<global_skills_dir>`는 `~/.gemini/config/skills`, `~/.codex/skills`, `~/.claude/skills` 중 현재 에이전트 경로):
@@ -46,6 +47,7 @@ description: 사용자가 /온나라접수실행, /onnara-receipt-execute, $온�
 
 ### 3단계: 결과 보고
 1. **접수 완료 내역 표**: `접수자 | 건수 | 문서번호 | 비고(대직 여부 등)`
-2. **현재 `접수대기함` 잔여 목록**: 제외 건과 작업 중 새로 수신된 문서를 구분해 안내한다.
-3. **신규·수정 규칙 즉시 학습 제안**: `[확인필요]`였거나 사용자가 추천과 다르게 지정해 접수한 신규 업무 건이 있으면, 다음부터 자동 분류되도록 `%USERPROFILE%\.config\onnara-receipt\routing_rules.md`의 **`수동 추가(신규·예외 업무) 규칙`** 섹션에 1줄 추가할지 물어본다.
-4. 오류가 발생한 묶음이 있으면 어떤 묶음까지 성공했고 어디서 멈췄는지 명확히 보고한다.
+2. **자동 로그 저장 안내**: `runBatchReceive()`가 성공 건을 `%USERPROFILE%\.config\onnara-receipt\receipt_log.csv` (UTF-8 BOM, 엑셀 호환)에 자동 누적한다. 보고 시 저장 건수(`logResult.logged`)와 경로를 함께 적는다.
+3. **현재 `접수대기함` 잔여 목록**: 제외 건과 작업 중 새로 수신된 문서를 구분해 안내한다.
+4. **신규·수정 규칙 즉시 학습 제안**: `[확인필요]`였거나 사용자가 추천과 다르게 지정해 접수한 신규 업무 건이 있으면, 다음부터 자동 분류되도록 `%USERPROFILE%\.config\onnara-receipt\routing_rules.md`의 **`수동 추가(신규·예외 업무) 규칙`** 섹션에 1줄 추가할지 물어본다.
+5. 오류가 발생한 묶음이 있으면 어떤 묶음까지 성공했고 어디서 멈췄는지 명확히 보고한다.

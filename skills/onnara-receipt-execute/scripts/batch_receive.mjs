@@ -1,7 +1,50 @@
-// 승인된 문서번호 묶음의 담당자별 일괄접수 실행
+// 승인된 문서번호 묶음의 담당자별 일괄접수 실행 + 실행 이력 로그(receipt_log.csv) 자동 누적
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export async function runBatchReceive(batches, { taskSpaceId = 0 } = {}) {
+const csvEscape = (v) => {
+  const s = String(v ?? "");
+  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+};
+
+export async function appendReceiptLog(entries, logPath) {
+  if (!Array.isArray(entries) || entries.length === 0) return { logged: 0, logPath };
+  const fs = await import("node:fs/promises");
+  const path = await import("node:path");
+  const os = await import("node:os");
+  const targetPath = logPath || path.join(os.homedir(), ".config", "onnara-receipt", "receipt_log.csv");
+  await fs.mkdir(path.dirname(targetPath), { recursive: true });
+
+  let exists = false;
+  try {
+    await fs.access(targetPath);
+    exists = true;
+  } catch {
+    exists = false;
+  }
+
+  const lines = [];
+  if (!exists) {
+    lines.push("\uFEFF일시,문서번호,제목,발신부서,원래담당자,실제접수자,대직여부,비고");
+  }
+  const now = new Date();
+  const stamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")}`;
+  for (const e of entries) {
+    lines.push([
+      stamp,
+      e.docno,
+      e.title,
+      e.sender,
+      e.originalAssignee || e.assignee,
+      e.assignee,
+      e.substitute ? "Y" : "N",
+      e.note || "",
+    ].map(csvEscape).join(","));
+  }
+  await fs.appendFile(targetPath, lines.join("\r\n") + "\r\n", "utf8");
+  return { logged: entries.length, logPath: targetPath };
+}
+
+export async function runBatchReceive(batches, { taskSpaceId = 0, logPath } = {}) {
   if (!Array.isArray(batches) || batches.length === 0) {
     throw new Error("실행할 batches 배열이 비어 있습니다.");
   }
@@ -74,6 +117,7 @@ export async function runBatchReceive(batches, { taskSpaceId = 0 } = {}) {
               docno: dno,
               checked: cb.checked,
               title: tds[3].textContent.replace(/\s+/g, " ").trim(),
+              sender: tds[4].textContent.replace(/\s+/g, " ").trim(),
             });
           }
         }
@@ -185,6 +229,10 @@ export async function runBatchReceive(batches, { taskSpaceId = 0 } = {}) {
         ok: true,
         count: checkRes.matched.length,
         docnos: checkRes.matched.map((m) => m.docno),
+        docs: checkRes.matched,
+        originalAssignee: batch.originalAssignee || assignee,
+        substitute: Boolean(batch.substitute),
+        note: batch.note || "",
       });
 
       // 7. 다음 묶음 전 접수대기함 새로고침
@@ -210,7 +258,26 @@ export async function runBatchReceive(batches, { taskSpaceId = 0 } = {}) {
       return { count: rows.length, rows };
     });
 
-    return { results, remaining };
+    // 성공 건 자동 로그 누적 (receipt_log.csv)
+    const logEntries = [];
+    for (const r of results) {
+      if (r.ok && Array.isArray(r.docs)) {
+        for (const d of r.docs) {
+          logEntries.push({
+            docno: d.docno,
+            title: d.title,
+            sender: d.sender || "",
+            originalAssignee: r.originalAssignee || r.assignee,
+            assignee: r.assignee,
+            substitute: r.substitute,
+            note: r.note || "",
+          });
+        }
+      }
+    }
+    const logResult = await appendReceiptLog(logEntries, logPath);
+
+    return { results, remaining, logResult };
   } finally {
     if (keepOnError) {
       const tabs = await task.tabs();

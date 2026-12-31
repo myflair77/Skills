@@ -142,3 +142,4 @@
 !/skills/onnara-receipt-rules/scripts/export_ledger.mjs
 !/skills/onnara-receipt-rules/scripts/parse_hwpx.py
 !/skills/onnara-receipt-rules/scripts/analyze_rules.py
+!/skills/onnara-receipt-rules/scripts/export_rules_view.py
