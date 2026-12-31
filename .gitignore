@@ -122,6 +122,7 @@
 !/skills/onnara-receipt-classify/scripts/
 /skills/onnara-receipt-classify/scripts/*
 !/skills/onnara-receipt-classify/scripts/fetch_queue.mjs
+!/skills/onnara-receipt-classify/scripts/peek_doc.mjs
 
 !/skills/onnara-receipt-execute/
 /skills/onnara-receipt-execute/*
