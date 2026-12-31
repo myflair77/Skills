@@ -51,3 +51,11 @@ description: 사용자가 /온나라접수실행, /onnara-receipt-execute, $온�
 3. **현재 `접수대기함` 잔여 목록**: 제외 건과 작업 중 새로 수신된 문서를 구분해 안내한다.
 4. **신규·수정 규칙 즉시 학습 제안**: `[확인필요]`였거나 사용자가 추천과 다르게 지정해 접수한 신규 업무 건이 있으면, 다음부터 자동 분류되도록 `%USERPROFILE%\.config\onnara-receipt\routing_rules.md`의 **`수동 추가(신규·예외 업무) 규칙`** 섹션에 1줄 추가할지 물어본다.
 5. 오류가 발생한 묶음이 있으면 어떤 묶음까지 성공했고 어디서 멈췄는지 명확히 보고한다.
+
+## 전역 스킬 다중 에이전트 동기화 규칙 (스킬 수정 시 필수)
+
+- Antigravity · Codex · Claude Code 중 어느 에이전트에서든 이 스킬의 공통 파일(`SKILL.md`, `scripts/*`, `references/*.template.md`)을 수정·추가한 경우, **PC에 존재하는 나머지 에이전트의 전역 스킬 폴더에도 동일한 변경을 즉시 동기화**한다:
+  - Antigravity: `~/.gemini/config/skills/onnara-receipt-execute/`
+  - Codex: `~/.codex/skills/onnara-receipt-execute/`
+  - Claude Code: `~/.claude/skills/onnara-receipt-execute/`
+- **부서·개인 고유 정보 분리:** `%USERPROFILE%\.config\onnara-receipt\`의 로컬 파일(`routing_rules.md`, `today_absences.json`, `settings.json`, `receipt_log.csv`)은 모든 에이전트가 공통 참조하므로 복사하지 않으며, 스킬 폴더나 Git 저장소에는 특정 부서명·지역명·직원명을 하드코딩하지 않는다.

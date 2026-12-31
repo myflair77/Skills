@@ -96,3 +96,11 @@ description: 사용자가 /온나라접수규칙, /onnara-receipt-rules, $온나
      ```
    - 사용자가 `기타 형식`(`html`, `docx`, `pdf` 등)을 지정한 경우 `routing_rules.md` 내용을 기준으로 해당 형식으로 변환·저장한다.
 4. 변경 요약(분석 기간, 총 건수, **담당자 전환·이관 감지 건**, **동일 제목·발신처 분기 사례**, 원칙-실제 불일치, 업무별 대직 변경점, 백테스트 적중률, 열람용 사본 업데이트 경로)을 사용자에게 보고한다.
+
+## 전역 스킬 다중 에이전트 동기화 규칙 (스킬 수정 시 필수)
+
+- Antigravity · Codex · Claude Code 중 어느 에이전트에서든 이 스킬의 공통 파일(`SKILL.md`, `scripts/*`, `references/*.template.md`)을 수정·추가한 경우, **PC에 존재하는 나머지 에이전트의 전역 스킬 폴더에도 동일한 변경을 즉시 동기화**한다:
+  - Antigravity: `~/.gemini/config/skills/onnara-receipt-rules/`
+  - Codex: `~/.codex/skills/onnara-receipt-rules/`
+  - Claude Code: `~/.claude/skills/onnara-receipt-rules/`
+- **부서·개인 고유 정보 분리:** `%USERPROFILE%\.config\onnara-receipt\`의 로컬 파일(`routing_rules.md`, `today_absences.json`, `settings.json`, `receipt_log.csv`)은 모든 에이전트가 공통 참조하므로 복사하지 않으며, 스킬 폴더나 Git 저장소에는 특정 부서명·지역명·직원명을 하드코딩하지 않는다.

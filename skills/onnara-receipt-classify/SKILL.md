@@ -76,3 +76,11 @@ description: 사용자가 /온나라접수분류, /onnara-receipt-classify, $온
 2. **담당자별 묶음 요약**: 실제 일괄접수에 바로 쓸 수 있도록 담당자별 건수와 문서 번호를 묶어 보여준다.
 3. **신규·예외 업무 즉시 학습(수동 규칙 누적):** 사용자가 `[확인필요]` 또는 신규 유형 공문에 대해 `"이 업무는 OOO 담당"`이라고 확정·수정해 주면, `/온나라접수규칙` 전체 재분석을 기다리지 않고 `%USERPROFILE%\.config\onnara-receipt\routing_rules.md`의 **`수동 추가(신규·예외 업무) 규칙`** 섹션에 1줄 추가할지 제안(또는 즉시 반영)한다.
 4. **승인 요청 안내**: 수정할 항목(부재자·이송 건 제외 등)을 확인한 뒤, 승인하면 `/온나라접수실행` (`onnara-receipt-execute`)으로 담당자별 일괄접수를 실행할 수 있음을 안내한다.
+
+## 전역 스킬 다중 에이전트 동기화 규칙 (스킬 수정 시 필수)
+
+- Antigravity · Codex · Claude Code 중 어느 에이전트에서든 이 스킬의 공통 파일(`SKILL.md`, `scripts/*`, `references/*.template.md`)을 수정·추가한 경우, **PC에 존재하는 나머지 에이전트의 전역 스킬 폴더에도 동일한 변경을 즉시 동기화**한다:
+  - Antigravity: `~/.gemini/config/skills/onnara-receipt-classify/`
+  - Codex: `~/.codex/skills/onnara-receipt-classify/`
+  - Claude Code: `~/.claude/skills/onnara-receipt-classify/`
+- **부서·개인 고유 정보 분리:** `%USERPROFILE%\.config\onnara-receipt\`의 로컬 파일(`routing_rules.md`, `today_absences.json`, `settings.json`, `receipt_log.csv`)은 모든 에이전트가 공통 참조하므로 복사하지 않으며, 스킬 폴더나 Git 저장소에는 특정 부서명·지역명·직원명을 하드코딩하지 않는다.
