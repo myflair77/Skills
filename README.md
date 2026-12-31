@@ -14,6 +14,9 @@ Codex, Antigravity, Claude Code 등 AI 에이전트에서 사용하는 개인·�
 | [task-execution](skills/task-execution) | `$task-execution` / `/작업처리` | 참고 파일 보호·원본 서식 보존 원칙으로 확정된 업무를 실행·검증하고 작업 노트 갱신 |
 | [task-archive](skills/task-archive) | `$task-archive` / `/작업정리` | Inbox의 완료된 태스크 폴더를 적절한 아카이브 위치로 추천·이동하고 작업 노트의 모든 경로 링크 일괄 갱신 |
 | [work-status](skills/work-status) *(보조)* | `$work-status` / `/업무현황` | *(선택·보조)* 작업 노트·Inbox·업무 폴더를 전체 점검해 `업무현황(YYMMDD).md`를 현행화하고 마감 브리핑·인수인계 보강 제안 |
+| [onnara-receipt-classify](skills/onnara-receipt-classify) | `$onnara-receipt-classify` / `/온나라접수분류` | *(ego-browser 기반)* 온나라 접수대기함을 읽기 전용 조회하고 `(제목 + 발신부서)`·이관 추이·업무별 대직자 매트릭스로 배정표 제안 |
+| [onnara-receipt-execute](skills/onnara-receipt-execute) | `$onnara-receipt-execute` / `/온나라접수실행` | 승인된 문서번호 목록만 담당자별로 묶어 안전하게 `일괄접수` 실행 및 사후 검증 |
+| [onnara-receipt-rules](skills/onnara-receipt-rules) | `$onnara-receipt-rules` / `/온나라접수규칙` | 최신 공식 업무분장표와 지정 기간(기본 과거 1년) 문서등록대장 CSV를 분석해 로컬 개인 규칙(`%USERPROFILE%\.config\onnara-receipt\routing_rules.md`) 현행화 |
 
 ---
 

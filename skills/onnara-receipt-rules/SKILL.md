@@ -1,0 +1,69 @@
+---
+name: onnara-receipt-rules
+description: 사용자가 /온나라접수규칙, /onnara-receipt-rules, $온나라접수규칙, $onnara-receipt-rules 또는 온나라 접수 규칙 현행화·업무분장표 반영·접수 이력 재분석을 요청할 때 사용한다. 최신 공식 업무분장표와 지정 기간(기본 과거 1년)의 온나라 문서등록대장 CSV를 분석해 시계열 담당자 전환(업무 이관) 추이까지 반영하여 로컬 개인 규칙 파일(routing_rules.md)을 갱신한다.
+---
+
+# 온나라접수규칙 (`onnara-receipt-rules`)
+
+인사이동·조직개편·정기 점검 시 **최신 공식 업무분장표**와 **온나라 실제 접수 이력**을 함께 분석해 로컬 개인 규칙 파일(`%USERPROFILE%\.config\onnara-receipt\routing_rules.md`)을 현행화하는 스킬이다.
+
+> **개인정보·부서정보 분리 원칙**: 실제 부서명·담당자명·발신기관 매핑은 스킬 폴더가 아닌 **PC 로컬 전용 경로**(`%USERPROFILE%\.config\onnara-receipt\routing_rules.md`)에만 저장한다. 양식 참고용 템플릿은 [routing_rules.template.md](./references/routing_rules.template.md)를 사용한다.
+
+## 1단계: 입력값 확인 (미입력 시 필수 안내)
+
+사용자가 `/온나라접수규칙` 또는 `/onnara-receipt-rules`만 입력하고 **별도 내용을 지정하지 않았다면**, 바로 브라우저나 파일을 실행하지 말고 아래 안내를 먼저 출력해 확인을 받는다.
+
+> **온나라 접수 규칙 현행화를 위해 아래 내용을 알려주세요:**
+> 1. **온나라 분석 기간** *(기본값: 과거 1년 / 최근 12개월)*
+>    - 예: `과거 1년`(기본), `최근 6개월`, `최근 3개월`, 또는 직접 날짜 지정(`2026.01.01 ~ 2026.12.31`)
+> 2. **최신 공식 업무분장표 파일 경로** *(선택·권장)*
+>    - `.hwpx` / `.docx` / `.xlsx` 등 파일 경로를 지정해 주세요. (생략하면 기존 공식 분장을 유지하고 온나라 이력만 반영합니다.)
+> 3. **수동 반영할 특이사항 · 업무별 대직 관행** *(선택)*
+>    - 예: 최근 인사이동, 특정 업무에 대한 팀 내 비공식 대직자 관행 등
+>
+> *(예시: `/온나라접수규칙 과거 1년, "D:\...\업무분장표.hwpx"` 또는 `"기본값으로 진행"`)*
+
+## 2단계: 공식 업무분장표 파싱 (경로 지정 시)
+- `.hwpx` 파일이면 [parse_hwpx.py](./scripts/parse_hwpx.py)를 실행해 텍스트와 표를 추출한다:
+  ```powershell
+  python "<global_skills_dir>\onnara-receipt-rules\scripts\parse_hwpx.py" "<업무분장표.hwpx>" "<출력.txt>"
+  ```
+- 추출 결과에서 팀별 담당자(정), 공식 담당업무, 공식 `업무대행자`, 지역·기관별 관할표를 확인한다.
+
+## 3단계: 온나라 `문서등록대장` CSV 다운로드
+- 사용자가 지정한 기간(기본: 오늘 기준 **과거 1년**)으로 `scratch` 폴더에 짧은 러너 `.mjs`를 작성해 [export_ledger.mjs](./scripts/export_ledger.mjs)를 호출한다(`BypassSandbox: true`):
+  ```js
+  import { exportLedgerCsv } from "file:///<global_skills_dir>/onnara-receipt-rules/scripts/export_ledger.mjs";
+
+  const res = await exportLedgerCsv({
+    startDate: "2026.01.01", // 사용자 지정 시작일 (기본: 오늘-1년)
+    endDate: "2026.12.31",   // 사용자 지정 종료일 (기본: 오늘)
+    saveDir: "<scratch_dir>/onnara-sync",
+    taskSpaceId: 0,
+  });
+  console.log(JSON.stringify(res, null, 2));
+  ```
+
+## 4단계: 교차 분석 실행 (시계열 전환 · 발신처 분기 포함)
+- [analyze_rules.py](./scripts/analyze_rules.py)로 다운로드한 CSV를 분석한다:
+  ```powershell
+  python "<global_skills_dir>\onnara-receipt-rules\scripts\analyze_rules.py" "<다운로드된.csv>" "<분석출력.json>"
+  ```
+- 확인 항목:
+  1. 전체 건수, 월별 추이(신규 투입·전출·업무 이관 감지)
+  2. **시계열 담당자 전환(업무 이관) 추이 (`sender_transitions`, `keyword_transitions`):**
+     - 동일 발신처·유사 제목 키워드 문서를 **과거에는 A에게 접수하다가 특정 월(`YYYY-MM`)부터 B에게 접수**하는 변화를 자동 검출한다.
+     - 누적 건수가 A가 더 많더라도 **최근 전환이 명확하면 현재 담당자 B를 추천 규칙으로 채택**한다.
+  3. **동일 제목 · 발신처(부서)별 분기 (`same_title_sender_splits`):**
+     - 제목이 같아도 **발신처(부서/시·군/업체)**에 따라 접수대상자가 달라지는 사례를 자동 검출한다.
+  4. **`상태 = 이송` 전담 발신처/유형 분리**
+  5. 발신처 순도·키워드 적중률
+  6. **공식 업무분장 vs 실제 이력 불일치 구간**
+  7. **업무별 실무 대직자(부) 후보** (각 도메인 #2/#3 접수자 추출)
+
+## 5단계: 로컬 규칙 파일 백업 및 갱신
+1. 기존 `%USERPROFILE%\.config\onnara-receipt\routing_rules.md`가 있으면 `routing_rules.prev.md`로 백업한다.
+2. [routing_rules.template.md](./references/routing_rules.template.md) 구조에 맞춰 분석 결과와 사용자 수동 반영 사항(업무별 대직 관행 포함)을 반영해 `%USERPROFILE%\.config\onnara-receipt\routing_rules.md`를 갱신한다.
+   - **`시계열 담당자 전환(업무 이관) 이력`** 섹션에 `"유형/키워드·발신처 | 과거(A) → 전환월(YYYY-MM) → 현재(B)"`를 기록한다.
+   - **`동일 제목 · 발신처(부서)별 분기 규칙`** 섹션에 같은 제목이라도 발신처에 따라 접수자가 갈리는 사례를 기록한다.
+3. 변경 요약(분석 기간, 총 건수, **담당자 전환·이관 감지 건**, **동일 제목·발신처 분기 사례**, 원칙-실제 불일치, 업무별 대직 변경점, 백테스트 적중률)을 사용자에게 보고한다.
