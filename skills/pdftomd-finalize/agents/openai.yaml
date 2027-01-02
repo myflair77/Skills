@@ -1,0 +1,4 @@
+interface:
+  display_name: "PDFtoMD 노트화 완료"
+  short_description: "완성 노트와 assets를 Obsidian에 복사하고 검증한 뒤 원본을 보관합니다."
+  default_prompt: "$pdftomd-finalize 지정한 책 폴더의 노트와 assets를 Obsidian에 복사하고 검증한 뒤 원본 전체를 보관해 줘."

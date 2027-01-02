@@ -143,3 +143,13 @@
 !/skills/onnara-receipt-rules/scripts/parse_hwpx.py
 !/skills/onnara-receipt-rules/scripts/analyze_rules.py
 !/skills/onnara-receipt-rules/scripts/export_rules_view.py
+
+!/skills/pdftomd-finalize/
+/skills/pdftomd-finalize/*
+!/skills/pdftomd-finalize/SKILL.md
+!/skills/pdftomd-finalize/agents/
+/skills/pdftomd-finalize/agents/*
+!/skills/pdftomd-finalize/agents/openai.yaml
+!/skills/pdftomd-finalize/scripts/
+/skills/pdftomd-finalize/scripts/*
+!/skills/pdftomd-finalize/scripts/finalize.py
