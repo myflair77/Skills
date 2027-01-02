@@ -43,11 +43,78 @@ def digest(p):
         return hashlib.file_digest(handle, "sha256").hexdigest()
 
 
-def verify(src, dst, selected):
-    check(inventory(dst) == selected, f"경로 또는 크기 불일치 {dst}")
-    for key, size in selected.items():
-        if size is not None:
-            check(digest(src / key) == digest(dst / key), f"SHA-256 불일치 {key}")
+def snapshot(root):
+    regular(root)
+    check(root.is_dir(), f"폴더 아님 {root}")
+    return {k: None if size is None else (size, digest(root / k))
+            for k, size in inventory(root).items()}
+
+
+def is_note(key):
+    return bool(re.fullmatch(r"[0-9]{3,}_[^/]+\.md", key, re.I))
+
+
+def content(tree):
+    return {k: v for k, v in tree.items()
+            if is_note(k) or k == "assets" or k.startswith("assets/")}
+
+
+def inspect_notes(root, data):
+    notes = sorted(k for k in data if is_note(k))
+    print(root, "노트", len(notes), "assets 파일",
+          sum(v is not None and not is_note(k) for k, v in data.items()))
+    if not notes or sorted(int(k.split("_")[0]) for k in notes) != list(range(1, len(notes)+1)):
+        return "노트 없음 또는 번호 중복·누락"
+    if not all(data[k] and data[k][0] for k in notes) or data.get("assets") is not None:
+        return "빈 노트 또는 잘못된 파일 구조"
+    if "assets" not in data:
+        refs = [k for k in notes if re.search(
+            r"assets[/\\]|!\[\[|!\[[^\]]*\]\(|<img\b",
+            (root / k).read_text(encoding="utf-8-sig"), re.I)]
+        if refs:
+            print("경고: assets 없이 첨부 참조가 있음", refs)
+    return None
+
+
+def copy_entries(root, stage, entries):
+    for k, value in sorted(entries.items()):
+        if value is None:
+            (stage / k).mkdir()
+        else:
+            shutil.copy2(root / k, stage / k)
+
+
+def absent(path):
+    return not os.path.lexists(path)
+
+
+def replace_tree(source, chosen, target, old, backup):
+    # Build the complete replacement before moving any live folder.
+    managed = content(old or {})
+    keep = {k: v for k, v in (old or {}).items() if k not in managed}
+    expected = {**keep, **chosen}
+    stage = Path(tempfile.mkdtemp(dir=target.parent, prefix=".pdftomd-"))
+    print("임시 경로", stage, flush=True)
+    copy_entries(target, stage, keep)
+    copy_entries(source, stage, chosen)
+    check(snapshot(stage) == expected, "임시본 검증 실패")
+    check(content(snapshot(source)) == chosen, "우선본 변경")
+    if old is not None:
+        check(snapshot(target) == old, "교체 대상 변경")
+        backup.parent.mkdir()
+        print("교체 전 백업", backup, flush=True)
+        target.rename(backup)
+    try:
+        if old is not None:
+            check(snapshot(backup) == old, "백업 검증 실패")
+        stage.rename(target)
+    except Exception:
+        if old is not None and absent(target):
+            backup.rename(target)
+            print("기존 폴더 복원", target, flush=True)
+        raise
+    check(snapshot(target) == expected, "교체 결과 검증 실패")
+    return expected
 
 
 CONFIG = Path(__file__).resolve().parent.parent / "destinations.json"
@@ -61,7 +128,7 @@ def defaults():
     return data
 
 
-def finalize(book, approval=None, copy_to=None, archive_to=None, remember=()):
+def finalize(book, approval=None, copy_to=None, archive_to=None, remember=(), prefer=None):
     current = defaults()
     base = Path(current["base"])
     vault = Path(copy_to or current["copy"])
@@ -82,45 +149,71 @@ def finalize(book, approval=None, copy_to=None, archive_to=None, remember=()):
     check(vault != archive and not any(p.is_relative_to(src) for p in (vault, archive, CONFIG)), "경로 중첩")
     check(src.stat().st_dev == archive.stat().st_dev, "원본과 같은 볼륨의 보관 폴더 필요")
     dst, saved = vault / src.name, archive / src.name
-    for p in (dst, saved):
-        check(not (p.exists() or p.is_symlink() or p.is_junction()), f"이미 존재 {p}")
-    before = inventory(src)
-    notes = sorted(k for k, v in before.items() if v is not None and
-                   re.fullmatch(r"[0-9]{3,}_[^/]+\.md", k, re.I))
-    check(notes and sorted(int(k.split('_', 1)[0]) for k in notes) ==
-          list(range(1, len(notes)+1)), "노트 없음 또는 번호 중복·누락")
-    check(all(before[k] for k in notes), "빈 노트 발견")
-    check((src / "assets").is_dir(), "assets 폴더 없음")
-    selected = {k: v for k, v in before.items()
-                if k in notes or k == "assets" or k.startswith("assets/")}
-    count = sum(v is not None for v in selected.values())
-    print(f"원본 {src}\n복사 {dst}\n보관 {saved}\n노트 {len(notes)}개, assets 파일 {count-len(notes)}개")
-    print("복사 제외", [k for k in before if "/" not in k and k not in selected])
+    check(absent(saved), f"이미 보관됨 {saved}")
+    check(not any(p.is_relative_to(dst) for p in (src, archive, CONFIG)), "대상 경로 중첩")
+    before = snapshot(src)
+    existing = None if absent(dst) else snapshot(dst)
+    left, right = content(before), content(existing or {})
+    print(f"원본 {src}\nObsidian {dst}\n보관 {saved}")
+    for root, tree in ((src, before), (dst, existing)):
+        if tree is not None:
+            managed = content(tree)
+            print(root, "동기화 제외", sorted(k for k in tree if "/" not in k and k not in managed))
+    check(any(is_note(k) for k in left), "원본 책 폴더 확인 필요")
+    left_error = inspect_notes(src, left)
+    right_error = inspect_notes(dst, right) if existing is not None else None
+    mismatch = existing is not None and left != right
+    if mismatch:
+        print("PDFtoMD에만", sorted(left.keys() - right.keys()))
+        print("Obsidian에만", sorted(right.keys() - left.keys()))
+        print("내용 또는 유형 다름", sorted(k for k in left.keys() & right.keys() if left[k] != right[k]))
+        print("우선본 제한", {"pdf": left_error, "obsidian": right_error})
+        if not prefer:
+            check(approval is None, "우선본 선택 필요")
+            print("우선본 선택 필요: --prefer pdf 또는 --prefer obsidian, 아니면 보류")
+            return
+    else:
+        check(prefer is None, "불일치 상태 변경. 우선본 옵션 없이 다시 확인")
+    use_vault = prefer == "obsidian"
+    error = right_error if use_vault else left_error
+    check(not error, error)
+    chosen = right if use_vault else left
+    mode = ("신규 복사" if existing is None else "동일 · 이동만" if not mismatch
+            else "Obsidian 우선" if use_vault else "PDFtoMD 우선")
+    print("처리 방식", mode)
     updated = current.copy()
     for field in remember:
         updated[field] = str({"copy": vault, "archive": archive}[field])
     print("기본값 변경 항목", sorted(remember), "실행 후 기본값", updated)
-    plan = [str(src), str(dst), str(saved), current, updated, sorted(remember), before]
-    token = hashlib.sha256(json.dumps(plan, sort_keys=True).encode()).hexdigest()
+    backup_root = archive if use_vault or vault.stat().st_dev == archive.stat().st_dev else vault
+    plan = [str(src), str(dst), str(saved), current, updated, sorted(remember),
+            before, existing, prefer, str(backup_root)]
+    key = hashlib.sha256(json.dumps(plan, sort_keys=True).encode()).hexdigest()
+    backup = None
+    if mismatch:
+        side = "PDFtoMD" if use_vault else "Obsidian"
+        prefix = f".pdftomd-backup-{side}-{key[:12]}-"
+        i = 1
+        while not absent(backup_root / (prefix + str(i))):
+            i += 1
+        backup = backup_root / (prefix + str(i)) / src.name
+        print("교체 전 전체 백업 예정", backup)
+    token = hashlib.sha256((key + str(backup)).encode()).hexdigest()
     if approval is None:
         print("미리보기 코드", token)
         return token
     check(approval == token, "계획 불일치. 다시 미리보기 후 승인 필요")
-    stage = Path(tempfile.mkdtemp(dir=vault, prefix=".pdftomd-"))
-    print("임시 경로", stage, flush=True)
-    for note in notes:
-        shutil.copy2(src / note, stage / note)
-    shutil.copytree(src / "assets", stage / "assets", symlinks=True)
-    check(inventory(stage) == selected, "임시 복사 목록 불일치")
-    verify(src, stage, selected)
-    # Windows rename refuses an existing target and never falls back to copy/delete.
-    stage.rename(dst)
-    verify(src, dst, selected)
-    check(inventory(src) == before, "작업 중 원본 변경")
-    print(f"SHA-256 일치 {count}개", flush=True)
+    expected = before
+    if use_vault:
+        expected = replace_tree(dst, chosen, src, before, backup)
+    elif existing is None or mismatch:
+        replace_tree(src, chosen, dst, existing, backup)
+    check(snapshot(src) == expected and content(snapshot(dst)) == chosen, "보관 전 대조 실패")
+    print("SHA-256 일치", sum(v is not None for v in chosen.values()), "파일", flush=True)
     src.rename(saved)
-    check(not src.exists() and inventory(saved) == before, f"이동 후 확인 필요 {saved}")
-    print("보관 완료", sum(v is not None for v in before.values()), "파일", flush=True)
+    check(absent(src) and snapshot(saved) == expected and content(snapshot(dst)) == chosen,
+          f"이동 후 확인 필요 {saved}")
+    print("보관 완료", sum(v is not None for v in expected.values()), "파일", flush=True)
     if remember:
         check(defaults() == current, "기본값이 변경되어 저장 중단")
         with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=CONFIG.parent, delete=False) as f:
@@ -135,10 +228,11 @@ if __name__ == "__main__":
     parser.add_argument("--copy-to")
     parser.add_argument("--archive-to")
     parser.add_argument("--remember", action="append", choices=["copy", "archive"], default=[])
+    parser.add_argument("--prefer", choices=["pdf", "obsidian"])
     parser.add_argument("--approved-plan")
     args = parser.parse_args()
     if not args.book:
         parser.print_usage()
         print("현재 기본값", defaults())
     else:
-        finalize(args.book, args.approved_plan, args.copy_to, args.archive_to, args.remember)
+        finalize(args.book, args.approved_plan, args.copy_to, args.archive_to, args.remember, args.prefer)

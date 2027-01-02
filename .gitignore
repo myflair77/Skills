@@ -153,3 +153,4 @@
 !/skills/pdftomd-finalize/scripts/
 /skills/pdftomd-finalize/scripts/*
 !/skills/pdftomd-finalize/scripts/finalize.py
+!/skills/pdftomd-finalize/scripts/test_finalize.py
