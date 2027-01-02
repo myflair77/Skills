@@ -222,6 +222,77 @@ def finalize(book, approval=None, copy_to=None, archive_to=None, remember=(), pr
         print("기본값 저장 완료")
 
 
+def discover():
+    cfg = defaults()
+    base, vault, archive = (Path(cfg[k]) for k in ("base", "copy", "archive"))
+    regular(base)
+    rows, held = [], []
+    for book in sorted(base.iterdir(), key=lambda p: p.name.casefold()):
+        if (book in (vault, archive, base / DONE) or book.name.startswith((".", "__"))
+                or book.is_symlink() or book.is_junction() or not book.is_dir()):
+            continue
+        try:
+            items = list(book.iterdir())
+            if not any(is_note(p.name) for p in items):
+                continue
+            extra = [p.name for p in items if p.suffix.lower() == ".md" and not is_note(p.name)]
+            check(not extra, f"번호 없는 Markdown 확인 {extra}")
+            tree = content(inventory(book))
+            notes = sorted(k for k in tree if is_note(k))
+            check(notes and sorted(int(k.split("_")[0]) for k in notes)
+                  == list(range(1, len(notes)+1)), "노트 번호 중복·누락")
+            check(all(tree[k] for k in notes) and tree.get("assets") is None,
+                  "빈 노트 또는 잘못된 구조")
+            check(absent(archive / book.name), "보관 위치에 동명 폴더 존재")
+            count = sum(v is not None for v in tree.values()) - len(notes)
+            dst = vault / book.name
+            status = "신규 복사" if "assets" in tree else "노트만 복사"
+            if not absent(dst):
+                regular(dst)
+                check(dst.is_dir(), "복사 위치에 동명 파일 존재")
+                other = content(inventory(dst))
+                same = tree == other and all(
+                    v is None or digest(book / k) == digest(dst / k) for k, v in tree.items())
+                status = "동일 · 이동만" if same else "불일치 · 우선본 선택 필요"
+            rows.append((book.name, len(notes), count, status))
+        except (OSError, ValueError) as exc:
+            held.append((book.name, str(exc)))
+    key = hashlib.sha256(json.dumps([cfg, rows, held], sort_keys=True).encode()).hexdigest()
+    return rows, held, key
+
+
+def selection(rows, query, previous, current):
+    check(previous == current, "목록 변경 또는 코드 불일치. 다시 조회하고 선택하세요.")
+    check(rows, "선택 가능한 책 없음")
+    if query.strip().lower() in ("전체", "all"):
+        return [r[0] for r in rows]
+    chosen = set()
+    for part in query.replace("–", "-").split(","):
+        match = re.fullmatch(r"\s*(\d+)(?:\s*-\s*(\d+))?\s*", part)
+        check(match, "전체 또는 1,3-5 형식으로 선택")
+        start, end = int(match[1]), int(match[2] or match[1])
+        check(1 <= start <= end <= len(rows), "선택 번호 범위 오류")
+        chosen.update(range(start, end+1))
+    return [rows[i-1][0] for i in sorted(chosen)]
+
+
+def show_candidates(query=None, previous=None):
+    print("현재 기본값", defaults())
+    rows, held, key = discover()
+    if query is not None:
+        for name in selection(rows, query, previous, key):
+            print("선택", name)
+        return
+    print(f"선택 가능 {len(rows)}권 / 확인 필요 {len(held)}권")
+    for i, (name, notes, assets, status) in enumerate(rows, 1):
+        print(i, name, "노트", notes, "assets 파일", assets, status)
+    for name, reason in held:
+        print("보류", name, reason)
+    if rows:
+        print("목록 코드", key)
+
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("book", nargs="?")
@@ -230,9 +301,18 @@ if __name__ == "__main__":
     parser.add_argument("--remember", action="append", choices=["copy", "archive"], default=[])
     parser.add_argument("--prefer", choices=["pdf", "obsidian"])
     parser.add_argument("--approved-plan")
+    parser.add_argument("--select")
+    parser.add_argument("--list-id")
+    parser.add_argument("--defaults", action="store_true")
     args = parser.parse_args()
     if not args.book:
-        parser.print_usage()
-        print("현재 기본값", defaults())
+        if args.approved_plan or args.prefer or args.remember or args.copy_to or args.archive_to:
+            parser.error("실행 옵션은 책 폴더를 지정한 경우만 사용")
+        if args.defaults:
+            print("현재 기본값", defaults())
+        else:
+            show_candidates(args.select, args.list_id)
+    elif args.select or args.list_id or args.defaults:
+        parser.error("목록 조회와 개별 책 처리는 별도 명령으로 실행")
     else:
         finalize(args.book, args.approved_plan, args.copy_to, args.archive_to, args.remember, args.prefer)

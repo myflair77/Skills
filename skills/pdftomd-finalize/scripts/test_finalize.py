@@ -29,6 +29,44 @@ class FinalizeTests(unittest.TestCase):
         (self.src / ".pdftomd").mkdir()
         (self.src / ".pdftomd/log").write_bytes(b"log")
 
+    def test_discover_select_readonly(self):
+        base = self.src.parent
+        for name in ("A", "B", "C", ".pdftomd-temp", f.DONE):
+            folder = base / name
+            folder.mkdir(exist_ok=True)
+            (folder / self.note).write_bytes(b"text")
+        (base / "A/assets").mkdir()
+        (base / "A/assets/file").write_bytes(b"pic")
+        (base / "raw").mkdir()
+        (base / "invalid").mkdir()
+        (base / "invalid/002_gap.md").write_bytes(b"text")
+        before = f.snapshot(base)
+        rows, held, key = f.discover()
+        self.assertEqual(len(rows), 4)
+        self.assertEqual(len(held), 1)
+        self.assertEqual(rows[0][2], 1)
+        self.assertEqual(len(f.selection(rows, "전체", key, key)), 4)
+        self.assertEqual(f.selection(rows, "1, 2-3, 2", key, key), ["A", "B", "C"])
+        for q in ("0", "5", "2-1", ""):
+            with self.assertRaises(ValueError):
+                f.selection(rows, q, key, key)
+        self.assertEqual(before, f.snapshot(base))
+        (self.archive / "A").mkdir()
+        new, held, changed = f.discover()
+        self.assertEqual(len(held), 2)
+        with self.assertRaises(ValueError):
+            f.selection(new, "1", key, changed)
+
+    def test_discovery_existing(self):
+        self.assertEqual(f.discover()[0][0][-1], "노트만 복사")
+        self.dst.mkdir()
+        note = self.dst / self.note
+        note.write_bytes(b"abc")
+        self.assertEqual(f.discover()[0][0][-1], "동일 · 이동만")
+        note.write_bytes(b"xyz")
+        self.assertIn("불일치", f.discover()[0][0][-1])
+
+
     def run_plan(self, prefer=None):
         token = f.finalize(self.src, prefer=prefer)
         self.assertTrue(token)
